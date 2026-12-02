@@ -1,6 +1,6 @@
-// Takes a picture of each deck's title slide for the index page: public/decks/<deck>.jpg,
-// and a small picture of every slide for the viewer's slide list: public/decks/thumbs/<deck>/
-// (one .jpg per slide, named by slide id, plus slides.json listing them in order).
+// Takes a picture of each deck's title slide for the index page: public/decks/<deck>.jpg.
+// (The small pictures in the viewer's slide list need no build step: the viewer makes them
+// from the open deck, see app/view/[file]/viewer.tsx.)
 //
 // Usage: npm run thumbs               (all decks)
 //        npm run thumbs -- some-deck.html
@@ -46,26 +46,7 @@ for (const file of files) {
   const dest = src.replace(/\.html$/i, ".jpg");
   await page.screenshot({ path: dest, type: "jpeg", quality: 86 });
 
-  // every slide at 384×216, which stays sharp in the ~190 px wide list on high-density screens
-  const base = file.replace(/\.html$/i, "");
-  const dir = path.join(DECKS_DIR, "thumbs", base);
-  fs.rmSync(dir, { recursive: true, force: true });
-  fs.mkdirSync(dir, { recursive: true });
-  const ids = await page.evaluate(() => [...document.querySelectorAll(".slide")].map((s) => s.id || null));
-  const shots = [];
-  for (let k = 0; k < ids.length; k++) {
-    // the decks follow the slide number in the address
-    await page.evaluate((n) => location.replace("#" + n), k + 1);
-    await page.waitForFunction((k) => document.querySelectorAll(".slide")[k].classList.contains("active"), { timeout: 5000 }, k);
-    await page.evaluate(() => Promise.all([...document.querySelectorAll(".slide.active img")]
-      .filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; }))));
-    await new Promise((r) => setTimeout(r, 250));
-    const name = `${ids[k] ?? String(k + 1).padStart(2, "0")}.jpg`;
-    await page.screenshot({ path: path.join(dir, name), type: "jpeg", quality: 80, clip: { x: 0, y: 0, width: 1280, height: 720, scale: 0.3 } });
-    shots.push({ id: ids[k], file: name });
-  }
-  fs.writeFileSync(path.join(dir, "slides.json"), JSON.stringify(shots, null, 1) + "\n");
   await page.close();
-  console.log(`${file} → ${path.basename(dest)}, ${shots.length} slide pictures`);
+  console.log(`${file} → ${path.basename(dest)}`);
 }
 await browser.close();

@@ -23,9 +23,9 @@ export type Paper = {
   label: string;         // data-label, or "Paper"
 };
 
+// The viewer draws each slide's small picture itself, from the open deck; only the title comes from here.
 export type Slide = {
   title: string;         // data-title, or the slide's first heading
-  thumb: string | null;  // small picture of the slide, written by npm run thumbs
 };
 
 const DECKS_DIR = path.join(process.cwd(), "public", "decks");
@@ -67,26 +67,15 @@ function decode(text: string): string {
 }
 
 // The slides as the deck's own engine sees them: every element with class "slide", in order.
-// Thumbnails come from public/decks/thumbs/<deck>/slides.json (npm run thumbs) and are matched
-// by slide id, or by position when the deck has no ids and the slide count is unchanged.
-function slidesFrom(html: string, file: string): Slide[] {
+function slidesFrom(html: string): Slide[] {
   const body = html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<template\b[\s\S]*?<\/template>/gi, "");
   const tags = [...body.matchAll(/<[a-z]+\b[^>]*\bclass=["'](?:[^"']*\s)?slide(?:\s[^"']*)?["'][^>]*>/gi)];
-  const base = file.replace(/\.html$/i, "");
-  let shots: { id: string | null; file: string }[] = [];
-  try {
-    shots = JSON.parse(fs.readFileSync(path.join(DECKS_DIR, "thumbs", base, "slides.json"), "utf8"));
-  } catch {}
   return tags.map((m, k) => {
     const tag = m[0];
-    const id = tag.match(/\sid=["']([^"']+)["']/i)?.[1] ?? null;
     const named = tag.match(/\sdata-title=["']([^"']+)["']/i)?.[1];
     const rest = body.slice(m.index! + tag.length, tags[k + 1]?.index ?? body.length);
     const heading = rest.match(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/i)?.[1];
-    const title = decode(named ?? heading ?? "") || `Slide ${k + 1}`;
-    const shot = id ? shots.find((s) => s.id === id) : shots.length === tags.length ? shots[k] : undefined;
-    const thumb = shot ? `/decks/thumbs/${encodeURIComponent(base)}/${encodeURIComponent(shot.file)}` : null;
-    return { title, thumb };
+    return { title: decode(named ?? heading ?? "") || `Slide ${k + 1}` };
   });
 }
 
@@ -120,7 +109,7 @@ export function getDecks(): Deck[] {
         citation: metaFrom(html, "citation"),
         summary: metaFrom(html, "summary"),
         thumb: sibling(file, ".jpg")?.href ?? null,
-        slides: slidesFrom(html, file),
+        slides: slidesFrom(html),
       };
     })
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? "") || a.title.localeCompare(b.title));

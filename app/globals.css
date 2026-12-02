@@ -81,17 +81,20 @@ code { font-family: var(--mono); }
 .viewbody { flex: 1; min-height: 0; display: flex; }
 .frame { flex: 1; min-width: 0; height: 100%; border: 0; background: var(--paper); }
 
-/* slide list: small pictures of every slide down the left, like PowerPoint's thumbnail pane */
+/* slide list: small pictures of every slide down the left, like PowerPoint's thumbnail pane.
+   Each picture is a 1280×720 page holding a copy of the slide, shrunk to the list's width (viewer.tsx sets --thumb-scale). */
 .slidelist { width: 232px; flex-shrink: 0; margin: 0; padding: 12px 14px 28px 4px; list-style: none; overflow-y: auto;
   overscroll-behavior: contain; background: var(--wash); border-right: 1px solid var(--rule); scrollbar-width: thin; }
 .slidelist[hidden] { display: none; }
 .thumb { display: flex; gap: 6px; align-items: flex-start; width: 100%; padding: 6px 0; border: 0; background: none;
   font: inherit; text-align: left; cursor: pointer; }
 .thumbnum { width: 26px; flex-shrink: 0; padding-top: 1px; text-align: right; font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.thumbpic { flex: 1; min-width: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; border: 1px solid var(--rule); border-radius: 2px;
+.thumbpic { position: relative; flex: 1; min-width: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; border: 1px solid var(--rule); border-radius: 2px;
   outline: 2px solid transparent; outline-offset: 1px; transition: border-color 0.15s, outline-color 0.15s; }
-.thumbpic img { display: block; width: 100%; height: 100%; }
-.thumbtext { display: flex; height: 100%; align-items: center; padding: 0 10px; font-family: var(--serif); font-size: 12.5px; line-height: 1.3; color: var(--ink-2); }
+.thumbpic iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; pointer-events: none;
+  transform-origin: 0 0; transform: scale(var(--thumb-scale, 0.14)); opacity: 0; }
+.thumbpic iframe[data-ready] { opacity: 1; }
+.thumbtext { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 10px; font-family: var(--serif); font-size: 12.5px; line-height: 1.3; color: var(--ink-2); }
 .thumb:hover .thumbpic { border-color: var(--ink-3); }
 .thumb:focus-visible { outline: none; }
 .thumb:focus-visible .thumbpic { outline-color: var(--ink-3); }
