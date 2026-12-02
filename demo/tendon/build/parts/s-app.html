@@ -1,0 +1,17 @@
+<section class="slide" id="s-app" data-title="Why I built an app">
+  <h2>Why I built an app</h2>
+  <div class="l-split">
+    <figure class="pic">
+      <img class="us" id="ap-shot" src="2026-12-tendon/app/app-window.jpg" width="1400" height="955" alt="The Tendon Segmenter window with the model's draft on one slice and the slice map below">
+      <p class="cap">It runs on a lab PC with nothing to install and sends no data. It opens the scanner's files and exports for Amira.</p>
+    </figure>
+    <div class="col">
+      <p id="ap-text">We have only <span class="num" id="ap-scans">16</span> labeled scans, and each one was labeled by hand in Amira, slice by slice.</p>
+      <p>In the app the model draws a first version and a person corrects it. Every corrected scan becomes new training data.</p>
+      <p id="ap-model">The app runs the 2D context model trained on all <span class="num" id="ap-new">16</span> scans.</p>
+      <div class="plate tight" id="ap-loop"></div>
+    </div>
+  </div>
+  <p class="src">The model's draft of the left little finger, a scan that was never labeled or used in training.</p>
+  <aside class="notes">Sixteen labeled scans is still very little data, and every one of them was labeled by hand in Amira, slice by slice. That takes a lot of time, so I built the app to make labeling faster. The loop on the right shows the idea. A new scan comes in, the model draws every slice, a clinician fixes only what is wrong, and the scan is exported as training data. A model trained on more scans gives a better first version of the next scan, so each round needs less correcting. The red boxes are the steps done in the app. The app runs the 2D context model trained on all 16 scans. The screenshot shows the model on a finger it never saw, and the slice map at the bottom shows where each structure was found along the finger. It runs on a lab PC with nothing to install, sends no data anywhere, opens the scanner's own files and exports for Amira, so the lab can keep using Amira.</aside>
+</section>

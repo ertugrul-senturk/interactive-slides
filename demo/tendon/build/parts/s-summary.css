@@ -1,0 +1,4 @@
+/* L-rows, two columns: first rule at y 112, last rule at 596; rows of one height line up across the columns */
+#s-summary .su-grid{position:absolute;left:80px;top:112px;width:1120px;height:484px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-auto-rows:1fr;column-gap:40px;border-bottom:1px solid var(--rule)}
+#s-summary .su-grid h3{font-size:23px;line-height:1.25;margin:0;padding:16px 0;border-top:1px solid var(--rule)}
+#s-summary .su-grid p{font-size:19.5px;line-height:1.45;margin:0;padding:14px 0 0;border-top:1px solid var(--rule);color:var(--ink-2);text-wrap:pretty}

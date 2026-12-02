@@ -1,0 +1,13 @@
+<section class="slide" id="s-volume" data-title="Volume in mm³" data-steps="2">
+  <h2>Volume in mm³</h2>
+  <script src="2026-12-tendon/app/volume-data.js"></script>
+  <div class="l-wide">
+    <div class="plate tight" id="vo-fig"></div>
+    <div class="row">
+      <div class="col"><p id="vo-text"></p></div>
+      <div class="facts" id="vo-facts"></div>
+    </div>
+  </div>
+  <p class="src" id="vo-src"></p>
+  <aside class="notes">First, the idea. Each pixel has a known size, so the FDP mask on one slice gives an area in square millimeters. Each slice stands for a thin slab of tissue that reaches halfway to its neighbors. Area times slab thickness gives a small volume, about one cubic millimeter here, and adding all slabs along the finger gives the tendon volume. On this slice the neighbors are 0.169 and 0.164 millimeters away, so its slab is 0.1666 millimeters thick. The app uses the same arithmetic. Second, where the two sizes come from. The pixel size comes from the depth ruler the scanner prints in every frame, and the slab thickness from the scanner's record of where the probe was for each frame. The pixel sizes typed into Amira for the first eight labeled scans were a few percent off. Third, the check. Three different ways of computing the volume agree within 1.4 percent. Bones get only a length, because ultrasound shows only the bone's surface.</aside>
+</section>

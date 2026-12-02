@@ -1,0 +1,17 @@
+#s-acc #acc-text{min-height:240px}
+#s-acc #acc-band{height:88px}
+#s-acc #acc-chart .val{font-size:17px}
+/* state 1: seven structures and the mean in 40 px rows */
+#s-acc #acc-chart.s0>.nm,#s-acc #acc-chart.s0>.tr,#s-acc #acc-chart.s0>.x{min-height:40px}
+#s-acc #acc-chart.s0>.sp{min-height:12px}
+/* state 2: each person's bar in the top of a 56 px row; under it the range of the scans and one open dot per scan */
+#s-acc #acc-chart.s1>.nm,#s-acc #acc-chart.s1>.tr,#s-acc #acc-chart.s1>.x{min-height:56px}
+#s-acc #acc-chart.s1>.tr,#s-acc #acc-chart.s1>.x{align-items:flex-start;padding-top:8px;box-sizing:border-box}
+#s-acc #acc-chart.s1 .bar{height:18px}
+#s-acc #acc-chart.s1 .val,#s-acc #acc-chart.s1>.x{line-height:18px}
+#s-acc #acc-chart>.rng{position:absolute;min-height:0;display:block;height:0;border-top:1.5px solid var(--ink-3)}
+#s-acc #acc-chart>.dot{position:absolute;min-height:0;display:block;width:10px;height:10px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);box-sizing:border-box;z-index:2}
+/* state 3: before and now, tight pairs */
+#s-acc #acc-chart.s2>.pr{min-height:24px}
+#s-acc #acc-chart.s2>.pr .bar{height:16px}
+#s-acc #acc-chart.s2>.sp{min-height:8px}

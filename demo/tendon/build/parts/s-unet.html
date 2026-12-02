@@ -1,0 +1,12 @@
+<section class="slide" id="s-unet" data-title="A 3D network on the same data" data-steps="1">
+  <h2>A 3D network on the same data</h2>
+  <div class="l-wide">
+    <div class="plate tight" id="un-fig"></div>
+    <div class="row">
+      <div class="col"><p id="un-text"></p></div>
+      <div class="facts" id="un-facts"></div>
+    </div>
+  </div>
+  <p class="src" id="un-src"></p>
+  <aside class="notes">To test the choice of slices, I trained nnU-Net on the same data: version 2.8.1 with its own settings, its 2D and its 3D full-resolution version, from scratch for 1,000 epochs, on the same four splits, one training each. First, a reminder of what my model sees along the finger, to scale: one slice and its two neighbors, and from R1 on ten far slices. Next, nnU-Net 3D. It reads the scan in blocks of 112 neighboring slices, almost 19 millimeters along the finger, but, as we saw before the model, only about 5 millimeters across, and slides that block over the whole scan. Its 2D version reads one slice at a time.</aside>
+</section>

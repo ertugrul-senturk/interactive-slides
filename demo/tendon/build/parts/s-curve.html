@@ -1,0 +1,10 @@
+<section class="slide" id="s-curve" data-title="Does more data help" data-steps="1">
+  <h2>Does more data help</h2>
+  <div class="l-chart">
+    <div class="chart" id="cv-chart"></div>
+    <div class="col"><div id="cv-text"></div></div>
+    <div class="band" id="cv-band"></div>
+  </div>
+  <p class="src" id="cv-src"></p>
+  <aside class="notes">To see whether more scans help, we trained the base recipe three times: on 4 scans, on 8 scans and on all the training scans, which is 11 to 14 scans depending on the fold. The 4 and 8 were picked to spread over people and fingers. All three were tested on the same scans in both tests. From 4 scans to all of them the mean Dice goes from 0.636 to 0.665, so the gain from more data is small. From 4 to 8 there is no clear change, one test goes down and the other goes up. Per structure, the FDS gains the most, from 0.46 to 0.57, and the bones and the FDP change by 0.03 or less. The plates rise too. Every 4-scan set had at least one scan with each plate drawn.</aside>
+</section>

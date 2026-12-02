@@ -1,0 +1,23 @@
+<section class="slide" id="s-demo" data-title="Tendon Segmenter, demo" data-steps="5">
+  <h2>Tendon Segmenter, demo</h2>
+  <div class="l-split">
+    <div class="dm-fig">
+      <video class="us" id="dm-video" width="680" height="470" muted playsinline preload="auto" disablepictureinpicture>
+        <source src="2026-12-tendon/demo/demo.mp4" type="video/mp4">
+      </video>
+      <img id="dm-still" src="2026-12-tendon/demo/start.jpg" width="680" height="470" alt="The Tendon Segmenter window, recorded while I use it on the left little finger">
+    </div>
+    <div class="col">
+      <p id="dm-text">A recording of me using the app on the left little finger. The model never saw this scan in training.</p>
+      <ul class="dm-list" id="dm-list">
+        <li>Open a scan</li>
+        <li>The model drafts every slice</li>
+        <li>Correct a mask</li>
+        <li>Look at the 3D model</li>
+        <li>Read the volumes, export</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">Earlier app version with the 8-finger model. Waits sped up, the 12-minute segmentation 80 times. Research use only, not a diagnostic tool.</p>
+  <aside class="notes">This is a recording of an earlier version of the app with the 8-finger model. The current app runs the new model and shows its steps on a loading screen. The finger is the left little finger, which the model never saw in training. First I open the scanner's zip. The app finds the video, the scan details and the probe positions by itself, and I drag along the slice map to look through the slices. Then Segment scan, and the model draws all 764 slices on the processor. That took about 12 minutes, so here it is sped up 80 times. On one slice the model missed the FDP. I draw around it with the lasso, and the gap on the slice map closes. Then the 3D model, built from the recorded positions without AI. Last, the volumes and bone lengths, and Export saves the corrected scan as training data.</aside>
+</section>

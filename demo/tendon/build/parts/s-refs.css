@@ -1,0 +1,6 @@
+/* L-rows: one ruled row per group, the group name in the serif column, entries at a reading measure */
+#s-refs .rf-rows{position:absolute;left:80px;top:112px;width:1120px}
+#s-refs .rf-rows .rw{padding:16px 0}
+#s-refs .rf p{font-size:19.5px;line-height:1.45;margin:0 0 12px;max-width:760px;padding-left:24px;text-indent:-24px;color:var(--ink-2);text-wrap:pretty}
+#s-refs .rf p:last-child{margin-bottom:0}
+#s-refs .rf .au,#s-refs .rf i{color:var(--ink)}

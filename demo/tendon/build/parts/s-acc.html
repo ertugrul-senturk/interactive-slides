@@ -1,0 +1,10 @@
+<section class="slide" id="s-acc" data-title="Accuracy on people the model never saw" data-steps="2">
+  <h2>Accuracy on people the model never saw</h2>
+  <div class="l-chart">
+    <div class="chart" id="acc-chart"></div>
+    <div class="col"><div id="acc-text"></div></div>
+    <div class="band" id="acc-band"></div>
+  </div>
+  <p class="src" id="acc-src"></p>
+  <aside class="notes">These are the scores of our DINOv3 model with the context recipe, the one the app uses. We trained six models, each on five people, and tested each on every scan of the sixth person. The FDP and the first two bones come out well. The distal bone and the FDS are harder. The two volar plates are new and already score about as well as the bones. Person by person, no one is much worse than the others. Single scans differ more. In 3D the surfaces lie about a third of a millimeter apart, about two slices. Last, the first round next to this one. The test is stricter now and the masks were revised, so the numbers do not compare exactly. Still, the distal bone and the FDS are clearly higher, and the FDP is a little lower.</aside>
+</section>

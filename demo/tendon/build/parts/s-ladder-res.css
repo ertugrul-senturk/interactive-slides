@@ -1,0 +1,4 @@
+#s-ladder-res #lr-text{min-height:230px}
+#s-ladder-res #lr-band{height:72px}
+#s-ladder-res #lr-chart.tall>.nm,#s-ladder-res #lr-chart.tall>.tr,#s-ladder-res #lr-chart.tall>.x{min-height:72px}
+#s-ladder-res #lr-chart>.sp{min-height:8px}

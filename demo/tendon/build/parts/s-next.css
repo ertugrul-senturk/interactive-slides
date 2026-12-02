@@ -1,0 +1,4 @@
+/* L-rows: first rule at y 112, last rule at 580-596 by the row padding; type and line length as the summary */
+#s-next .nx-rows{position:absolute;left:80px;top:112px;width:1120px}
+#s-next .nx-rows .rw{padding:24px 0}
+#s-next .nx-rows .rw p{max-width:600px;text-wrap:pretty}

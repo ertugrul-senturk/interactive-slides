@@ -1,0 +1,26 @@
+<section class="slide" id="s-order" data-title="Two rules after the model" data-steps="4">
+  <h2>Two rules after the model</h2>
+  <div class="l-wide">
+    <div class="plate tight" id="or-fig"></div>
+    <div class="row">
+      <div class="col">
+        <div id="or-text">
+          <p data-s="0"></p>
+          <p data-s="1">For each slice the model gives a vote for each bone. The ordering rule takes the path with the most votes that only ever moves on to the next bone, never back. So the first 5 mm become proximal bone: once past it, the path cannot return.</p>
+          <p data-s="2" id="or-p2"></p>
+          <p data-s="3" id="or-p3"></p>
+          <p data-s="4" id="or-p4"></p>
+        </div>
+      </div>
+      <div id="or-side">
+        <div class="key one" data-s="0" id="or-key0"></div>
+        <div class="key one" data-s="1" id="or-key1"></div>
+        <div class="or-dice num" data-s="2" id="or-dice"></div>
+        <div class="key one" data-s="3" id="or-key3"></div>
+        <div class="or-dice or-dice5 num" data-s="4" id="or-dice2"></div>
+      </div>
+    </div>
+  </div>
+  <p class="src" id="or-src">The app's model on the left little finger of person C, never used in training. Scores: DINOv3 context model, 16 scans, one person held out at a time.</p>
+  <aside class="notes">First the ordering rule: along a finger the bones come in one order and never come back, but the model names each slice on its own, and here 33 slices break the order. The rule takes the path with the most votes that only moves forward, so each bone becomes one stretch. The score of the DINOv3 model barely moves, 0.677 to 0.680. Second the plate rule. A volar plate ends where its joint is. I keep one plate per joint and move a bone switch more than 1 millimeter past its plate back to 1 millimeter. Here the model said middle bone several millimeters too long. On the app's model, DINOv3 context, the mean Dice over 16 scans goes from 0.680 to 0.688 and the distal bone from 0.578 to 0.607. The other three models gain a little more, 0.014 to 0.019, the two 3D models included. I tuned the 1 millimeter on these scans.</aside>
+</section>

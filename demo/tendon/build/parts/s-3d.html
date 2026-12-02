@@ -1,0 +1,17 @@
+<section class="slide" id="s-3d" data-title="From slices to a 3D model" data-steps="2">
+  <h2>From slices to a 3D model</h2>
+  <script src="2026-12-tendon/app/finger3d.js"></script>
+  <script src="2026-12-tendon/app/model3d.js"></script>
+  <div class="l-wide">
+    <div class="plate d3-plate">
+      <canvas id="d3-cv" width="1070" height="268" aria-label="The right ring finger in 3D, from its hand-made masks"></canvas>
+      <div id="d3-svg"></div>
+    </div>
+    <div class="row">
+      <div class="col"><p id="d3-text"></p></div>
+      <div class="key one" id="d3-key"></div>
+    </div>
+  </div>
+  <p class="src">Right ring finger, hand-made masks from before the November revision. Grid cubes 0.08 × 0.08 × 0.10 mm, floor squares 5 mm.</p>
+  <aside class="notes">There is no AI in this step, so it works the same on hand-made masks and on the model's masks. First, each slice's masks are placed at the probe position the scanner recorded for that frame. Here you see every eighth slice of the right ring finger. Second, the app fills the space between two neighboring slices with a grid of small cubes. For each cube it computes how much of it a structure fills, blending from one slice's mask to the next, and puts the surface where a cube is half full. This gives a smooth surface without stair-steps. Third, the finished model has five closed surfaces and takes about four seconds to build. On this page it is reduced to about 15,000 triangles, and a light smoothing moves no point more than 0.12 millimeters, only for display. I checked it by looking at the renders. I have not compared it with Amira yet.</aside>
+</section>

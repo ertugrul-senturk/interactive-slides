@@ -1,0 +1,5 @@
+#s-unet #un-fig svg{overflow:visible}
+#s-unet #un-text{min-height:3em}
+/* five facts in the row under the plate, which is as tall as on s-ladder: rows a little tighter than .facts */
+#s-unet .facts{align-self:start}
+#s-unet .facts>*{padding-top:4px;padding-bottom:4px}

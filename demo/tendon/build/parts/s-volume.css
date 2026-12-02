@@ -1,0 +1,11 @@
+#s-volume #vo-fig{height:300px}
+#s-volume #vo-text{min-height:116px}
+#s-volume .facts{align-self:start;grid-template-columns:1fr max-content}
+#s-volume .facts>.fv{text-align:right;padding-left:16px}
+#s-volume .vo-table{width:100%;border-collapse:collapse;font-size:19px;line-height:1.3;color:var(--ink)}
+#s-volume .vo-table th{font-weight:400;font-size:16px;color:var(--ink-3);text-align:right;padding:4px 0 8px;border-bottom:1.5px solid var(--ink)}
+#s-volume .vo-table td{text-align:right;padding:19px 0;border-bottom:1px solid var(--rule)}
+#s-volume .vo-table td:first-child,#s-volume .vo-table th:first-child{text-align:left;width:250px}
+#s-volume .vo-table tbody.bones td{border-bottom:0;padding-top:40px;color:var(--ink-2)}
+#s-volume .vo-table tbody.bones td:first-child{color:var(--ink)}
+#s-volume .vo-table i.sw{width:12px;height:12px;margin-right:8px;vertical-align:-1px}

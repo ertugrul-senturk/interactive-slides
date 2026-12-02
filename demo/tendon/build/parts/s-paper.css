@@ -1,0 +1,7 @@
+#s-paper #pa-chart>.nm,#s-paper #pa-chart>.tr{min-height:76px}
+#s-paper #pa-chart .bar{height:32px}
+#s-paper #pa-chart .pm{font-weight:400;font-size:16px;color:var(--ink-2)}
+#s-paper .l-chart>.col{padding-top:38px}
+#s-paper #pa-fig .plate{display:flex;justify-content:center}
+#s-paper #pa-fig img{width:auto;height:260px}
+#s-paper #pa-band{height:96px}

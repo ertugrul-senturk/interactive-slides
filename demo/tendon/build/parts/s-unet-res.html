@@ -1,0 +1,10 @@
+<section class="slide" id="s-unet-res" data-title="nnU-Net against the DINOv3 model" data-steps="2">
+  <h2>nnU-Net against the DINOv3 model</h2>
+  <div class="l-chart">
+    <div class="chart" id="ur-chart"></div>
+    <div class="col"><div id="ur-text"></div></div>
+    <div class="band" id="ur-band"></div>
+  </div>
+  <p class="src" id="ur-src"></p>
+  <aside class="notes">I compare each nnU-Net with the run of mine that sees about as much. The 2D version, one slice at a time, is 0.002 below R0. The 3D version is 0.005 below R3. My own trainings differ by up to 0.018 from seed to seed, so both pairs are ties. Finger by finger the picture is more mixed: nnU-Net 3D is better on six of the eight fingers, by 0.10 on the left middle finger of person C, but on two of the October 7 fingers it misses the distal bone completely, a distal Dice of zero on both, and ends 0.10 lower. For scale, R3's own two trainings differ by up to 0.10 on one finger. Last, what 3D does better: its outline changes least from one slice to the next, even a little less than the hand-made masks. That means smoother, not more correct. The measure is one minus the Dice between a structure's mask on one slice and on the next, averaged over the slices, the five structures and the eight fingers.</aside>
+</section>

@@ -1,0 +1,19 @@
+#s-curve #cv-text{min-height:260px}
+#s-curve #cv-band{height:96px}
+#s-curve #cv-chart svg{display:block}
+#s-curve .dr>.nm,#s-curve .dr>.tr,#s-curve .dr>.x{min-height:42px}
+#s-curve .dr>.sp{min-height:12px}
+#s-curve .dr>.tr .cn{position:absolute;top:50%;height:0;border-top:2px solid var(--token-line);margin-top:-1px}
+#s-curve .dr .dot{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;box-sizing:border-box}
+#s-curve .dr .dot.o{background:var(--white);border:1.5px solid var(--ink-3)}
+#s-curve .dr .dot.g{background:var(--ink-3)}
+#s-curve .dr .dot.t{background:var(--tuned);width:13px;height:13px;margin:-6.5px 0 0 -6.5px}
+#s-curve .dr>.hd .key{display:inline-block;position:static;width:11px;height:11px;margin:0 6px 0 4px;border-radius:50%;box-sizing:border-box;vertical-align:-1px}
+#s-curve .dr>.hd .key.o{background:var(--white);border:1.5px solid var(--ink-3)}
+#s-curve .dr>.hd .key.g{background:var(--ink-3)}
+#s-curve .dr>.hd .key.t{background:var(--tuned)}
+#s-curve .dr>.axn,#s-curve .dr>.axx{min-height:30px}
+#s-curve .dr>.axt{min-height:30px;position:relative;border-top:1px solid var(--ink-3);align-items:flex-start}
+#s-curve .dr>.axt span{position:absolute;top:4px;transform:translateX(-50%);font-size:15px;color:var(--ink-3)}
+#s-curve .dr>.axt i{position:absolute;top:-1px;height:5px;border-left:1px solid var(--ink-3)}
+#s-curve .dr>.x.up{color:var(--tuned)}

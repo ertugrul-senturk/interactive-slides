@@ -1,0 +1,97 @@
+[
+ {
+  "kind": "works",
+  "ends": null,
+  "scan": "2026-11-18_120410",
+  "fold": "loso-113",
+  "slice": 83,
+  "mm": 11.6,
+  "dice": {
+   "proximal": 0.795,
+   "fdp": 0.841,
+   "fds": 0.854
+  },
+  "iou": {
+   "proximal": 0.659,
+   "fdp": 0.725,
+   "fds": 0.745
+  },
+  "unsure": false,
+  "box": [
+   19,
+   102,
+   631,
+   408
+  ],
+  "widthMm": 12.6,
+  "heightMm": 6.3
+ },
+ {
+  "kind": "fds",
+  "ends": null,
+  "scan": "2026-11-18_122807",
+  "fold": "loso-115",
+  "slice": 63,
+  "mm": 10.3,
+  "dice": {
+   "proximal": 0.666,
+   "fdp": 0.831,
+   "fds": 0.391
+  },
+  "iou": {
+   "proximal": 0.499,
+   "fdp": 0.711,
+   "fds": 0.243
+  },
+  "unsure": true,
+  "box": [
+   122,
+   109,
+   734,
+   415
+  ],
+  "widthMm": 12.6,
+  "heightMm": 6.3
+ },
+ {
+  "kind": "plate",
+  "ends": {
+   "plate": "dip",
+   "mask": [
+    357,
+    381
+   ],
+   "model": [
+    355,
+    376
+   ],
+   "startEarlyMm": 0.31,
+   "endEarlyMm": 0.84,
+   "startEarly": 2,
+   "endEarly": 5
+  },
+  "scan": "2026-10-24_115549",
+  "fold": "loso-111",
+  "slice": 366,
+  "mm": 61.0,
+  "dice": {
+   "middle": 0.89,
+   "fdp": 0.843,
+   "dip": 0.876
+  },
+  "iou": {
+   "middle": 0.802,
+   "fdp": 0.728,
+   "dip": 0.779
+  },
+  "unsure": false,
+  "box": [
+   455,
+   10,
+   1086,
+   326
+  ],
+  "widthMm": 12.6,
+  "heightMm": 6.3
+ }
+]

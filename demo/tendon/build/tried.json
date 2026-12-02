@@ -1,0 +1,52 @@
+{
+ "unchanged": {
+  "dice": 0.68024,
+  "iou": 0.53132
+ },
+ "rows": [
+  {
+   "key": "grow",
+   "what": "Every outline grown by 0.08 mm (the best of 0.04, 0.08 and 0.12 mm)",
+   "kind": "on the saved masks",
+   "dice": 0.69164,
+   "iou": 0.54334
+  },
+  {
+   "key": "vote",
+   "what": "Each pixel named by a vote over 3 neighboring slices (the best of 3, 5 and 9)",
+   "kind": "on the saved masks",
+   "dice": 0.68065,
+   "iou": 0.53185
+  }
+ ],
+ "all": {
+  "none": [
+   0.68024,
+   0.53132
+  ],
+  "grow2": [
+   0.69136,
+   0.54375
+  ],
+  "grow4": [
+   0.69164,
+   0.54334
+  ],
+  "grow6": [
+   0.6842,
+   0.53391
+  ],
+  "vote3": [
+   0.68065,
+   0.53185
+  ],
+  "vote5": [
+   0.68061,
+   0.53185
+  ],
+  "vote9": [
+   0.67965,
+   0.53101
+  ]
+ }
+}

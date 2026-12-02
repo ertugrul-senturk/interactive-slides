@@ -1,0 +1,10 @@
+#s-unet-res #ur-text{min-height:300px}
+#s-unet-res #ur-band{height:96px}
+#s-unet-res #ur-chart.tall>.nm,#s-unet-res #ur-chart.tall>.tr,#s-unet-res #ur-chart.tall>.x{min-height:64px}
+#s-unet-res #ur-chart.dense>.pr{min-height:22px}
+#s-unet-res #ur-chart.dense>.pr .bar{height:14px}
+#s-unet-res #ur-chart.dense>.nm{font-size:17px}
+#s-unet-res #ur-chart.dense .val{font-size:16px;line-height:20px}
+#s-unet-res #ur-chart.dense>.sp{min-height:4px}
+#s-unet-res #ur-chart.dense>.grp:not(.first){padding-top:12px}
+#s-unet-res #ur-chart.dense>.x{font-size:16px;line-height:20px}

@@ -1,0 +1,10 @@
+<section class="slide" id="s-errors" data-title="Where the Dice is lost" data-steps="2">
+  <h2>Where the Dice is lost</h2>
+  <div class="l-chart">
+    <div class="chart" id="er-chart"></div>
+    <div class="col"><div id="er-text"></div></div>
+    <div class="band" id="er-band"></div>
+  </div>
+  <p class="src" id="er-src"></p>
+  <aside class="notes">This slide shows where the model loses Dice. First, it draws too little. For almost every structure the recall, the part of the hand-made mask it finds, is lower than the precision, the part of its own mask that is right. Most wrong pixels are mask pixels it called background, and its volumes come out smaller than the masks. Second, the FDS depends on the finger. It is found well on ring and middle fingers and poorly on little and index fingers, and we have only a few of those. Third, the model rarely mixes up two structures. Most of the loss is at the ends. On slices where both the mask and the model show a structure, the Dice is much higher. The disagreement is about where a structure starts and stops along the finger.</aside>
+</section>

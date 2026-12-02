@@ -1,0 +1,9 @@
+#s-demo .dm-fig{position:relative;width:680px;height:470px;align-self:start}
+#s-demo .dm-fig video,#s-demo .dm-fig img{position:absolute;left:0;top:0;width:680px;height:470px;box-sizing:border-box;object-fit:contain}
+#s-demo .dm-fig img{border:1px solid var(--rule);border-radius:3px;background:#000}
+#s-demo .dm-fig img.off{display:none}
+#s-demo #dm-text{min-height:176px}
+#s-demo .dm-list{list-style:none;margin:auto 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
+#s-demo .dm-list li{font-size:19.5px;line-height:1.3;padding:7px 0;color:var(--ink-3)}
+#s-demo .dm-list li.on{color:var(--ink);font-weight:600}
+#s-demo .dm-list.idle li{color:var(--ink-2)}

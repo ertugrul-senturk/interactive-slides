@@ -1,0 +1,58 @@
+<section class="slide" id="s-train" data-title="Training and testing" data-steps="5">
+  <h2>Training and testing</h2>
+  <div class="l-wide">
+    <div class="plate" id="tr-fig"></div>
+    <div class="row">
+      <div class="col">
+        <div id="tr-text">
+          <p data-s="0">The model never sees a whole slice. It gets a window cut from a random place, mostly around the structures, then resized, sometimes mirrored and made brighter or darker. So it learns how a tendon looks, not where it sits or how bright one scan was.</p>
+          <p data-s="1">Each window goes through the model, which draws its mask. The loss measures how far that mask is from the hand-made one, and the weights move a little to lower it. This repeats 12,000 times, four windows at a time.</p>
+          <p data-s="2">In the main test we train on five people and test on the sixth, then repeat this for each person. So every scan is scored by a model that never saw any finger of that person.</p>
+          <p data-s="3">The second test holds out four scans at a time, mixed across people and fingers, and repeats this four times. Most people keep another finger in training, so this asks how the model does on a new finger of a known person.</p>
+          <p data-s="4" id="tr-p4"></p>
+          <p data-s="5">Where the lab is not sure the tendon is still there, it marks the area as lower confidence. In training the model is right there whether it says tendon or background; only another structure costs. These pixels are left out of Dice and IoU.</p>
+        </div>
+      </div>
+      <div id="tr-side">
+        <div class="facts" data-s="0">
+          <span class="fl">Window</span><span class="fv">640 × 512 pixels, 12.8 × 10.2 mm</span>
+          <span class="fl">Placed</span><span class="fv">around labeled pixels 8 times in 10</span>
+          <span class="fl">Resized</span><span class="fv">0.8 to 1.25 times</span>
+          <span class="fl">Blur, noise</span><span class="fv">each in 3 windows of 10</span>
+        </div>
+        <div class="facts" data-s="1">
+          <span class="fl">Steps</span><span class="fv">12,000</span>
+          <span class="fl">Windows per step</span><span class="fv">4</span>
+          <span class="fl">Loss</span><span class="fv">cross-entropy plus Dice</span>
+          <span class="fl">Each model</span><span class="fv">trained anew from the same start</span>
+        </div>
+        <div class="facts" data-s="2">
+          <span class="fl">Models</span><span class="fv" id="tr-t1"></span>
+          <span class="fl">Trained on</span><span class="fv" id="tr-t1b"></span>
+          <span class="fl">Tested on</span><span class="fv">every scan of the sixth person</span>
+          <span class="fl">Every scan</span><span class="fv">tested once</span>
+        </div>
+        <div class="facts" data-s="3">
+          <span class="fl">Models</span><span class="fv" id="tr-t2"></span>
+          <span class="fl">Trained on</span><span class="fv" id="tr-t2b"></span>
+          <span class="fl">Tested on</span><span class="fv" id="tr-t2c"></span>
+          <span class="fl">Person E</span><span class="fv">one finger, so fully held out by model 2</span>
+        </div>
+        <div class="facts" data-s="4">
+          <span class="fl">Range</span><span class="fv">1 = identical, 0 = no overlap (both)</span>
+          <span class="fl">Computed</span><span class="fv">per structure</span>
+          <span class="fl">Pooled</span><span class="fv">over all slices of a scan at once</span>
+          <span class="fl">This slice</span><span class="fv">one example only</span>
+        </div>
+        <div class="facts" data-s="5">
+          <span class="fl">Less sure FDP</span><span class="fv" id="tr-u1"></span>
+          <span class="fl">Less sure FDS</span><span class="fv" id="tr-u2"></span>
+          <span class="fl">3D nnU-Net runs</span><span class="fv">no loss at all on these pixels</span>
+          <span class="fl">Unlabeled pixels</span><span class="fv">no loss and not scored</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="src" id="tr-src"></p>
+  <aside class="notes">The model never sees a whole slice. In each training step it gets a window of 640 by 512 pixels, about 13 by 10 millimeters, cut from a random place of a labeled slice; eight times in ten the window is placed around labeled pixels. The window is resized by 0.8 to 1.25, mirrored half of the time, and given a new brightness and contrast; three windows in ten are blurred and three in ten get noise. So the model learns how a tendon looks, not where it sits in the picture or how bright one scan was. Step two. Each window goes through the model, which draws its mask; the loss measures how far that mask is from the hand-made one, and the weights move a little to lower it. We run 12,000 such steps, four windows each, and every model starts anew from the same weights. Step three, the main test. We train on five people and test on every scan of the sixth, then repeat this for each person: six models. No person is scored by a model that saw any of their fingers. Step four, the second test. Four models, each trained on twelve scans and tested on four, mixed across people and fingers, so every scan is tested once. The two fingers scanned twice stay in the same fold, and a person with two or more fingers always keeps one in training. Person E has only one finger, so model 2 holds person E out completely. This measures a new finger of mostly known people. Step five, the scores. Dice is twice the overlap divided by the two areas together; IoU is the overlap divided by everything either one marks, so it is always lower. For the results I pool all slices of a scan. Step six, the unsure areas. Where the lab is not sure the tendon is still there, it marks those pixels as lower-confidence FDP or FDS, the dashed outlines here. In training our model is counted right there if it says that tendon or background; only calling it another structure, such as a bone or the other tendon, costs. The Dice part of the loss uses only the sure pixels. nnU-Net cannot take two right answers, so in the 3D runs these pixels carry no loss at all. In Dice and IoU they are never counted, for every model. Pixels the lab left unlabeled carry no loss and are not scored either.</aside>
+</section>

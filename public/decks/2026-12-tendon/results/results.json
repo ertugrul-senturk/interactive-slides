@@ -1,0 +1,216 @@
+{
+ "examples": [
+  {
+   "kind": "works",
+   "scan": "2026-10-24_115549",
+   "slice": 53,
+   "mm": 8.8,
+   "dice": {
+    "proximal": 0.85,
+    "fdp": 0.87,
+    "fds": 0.84
+   },
+   "box": [
+    237,
+    186,
+    903,
+    517
+   ],
+   "widthMm": 13.3,
+   "heightMm": 6.6
+  },
+  {
+   "kind": "fds",
+   "scan": "2026-10-24_113423",
+   "slice": 255,
+   "mm": 42.6,
+   "dice": {
+    "middle": 0.83,
+    "fdp": 0.87,
+    "fds": 0.0
+   },
+   "box": [
+    369,
+    87,
+    1135,
+    467
+   ],
+   "widthMm": 13.3,
+   "heightMm": 6.6
+  },
+  {
+   "kind": "distal",
+   "scan": "2026-10-07_120546",
+   "slice": 296,
+   "mm": 41.0,
+   "dice": {
+    "middle": 0.0,
+    "distal": 0.0,
+    "fdp": 0.82
+   },
+   "box": [
+    113,
+    15,
+    759,
+    336
+   ],
+   "widthMm": 13.3,
+   "heightMm": 6.6
+  }
+ ],
+ "ladder": {
+  "scan": "2026-10-24_113640",
+  "slice": 200,
+  "mm": 33.44,
+  "scanEndMm": 67.71,
+  "scanSlices": 406,
+  "labeledEndMm": 66.55,
+  "near": [
+   33.1,
+   33.44,
+   33.76
+  ],
+  "far": [
+   {
+    "offMm": -1.5,
+    "slice": 191,
+    "mm": 31.94,
+    "distMm": -1.5,
+    "ok": true
+   },
+   {
+    "offMm": 1.5,
+    "slice": 209,
+    "mm": 34.93,
+    "distMm": 1.49,
+    "ok": true
+   },
+   {
+    "offMm": -4.0,
+    "slice": 176,
+    "mm": 29.43,
+    "distMm": -4.01,
+    "ok": true
+   },
+   {
+    "offMm": 4.0,
+    "slice": 224,
+    "mm": 37.51,
+    "distMm": 4.07,
+    "ok": true
+   },
+   {
+    "offMm": -8.0,
+    "slice": 152,
+    "mm": 25.43,
+    "distMm": -8.01,
+    "ok": true
+   },
+   {
+    "offMm": 8.0,
+    "slice": 247,
+    "mm": 41.35,
+    "distMm": 7.92,
+    "ok": true
+   },
+   {
+    "offMm": -16.0,
+    "slice": 104,
+    "mm": 17.42,
+    "distMm": -16.01,
+    "ok": true
+   },
+   {
+    "offMm": 16.0,
+    "slice": 295,
+    "mm": 49.36,
+    "distMm": 15.92,
+    "ok": true
+   },
+   {
+    "offMm": -32.0,
+    "slice": 9,
+    "mm": 1.51,
+    "distMm": -31.92,
+    "ok": true
+   },
+   {
+    "offMm": 32.0,
+    "slice": 391,
+    "mm": 65.39,
+    "distMm": 31.95,
+    "ok": true
+   }
+  ],
+  "aux": {
+   "proximal": {
+    "fromMm": 0.0,
+    "toMm": 28.43,
+    "inside": false,
+    "share": null,
+    "mmFromStart": null,
+    "mmToEnd": null
+   },
+   "middle": {
+    "fromMm": 29.09,
+    "toMm": 54.52,
+    "inside": true,
+    "share": 0.171,
+    "mmFromStart": 4.35,
+    "mmToEnd": 21.09
+   },
+   "distal": {
+    "fromMm": 55.03,
+    "toMm": 66.55,
+    "inside": false,
+    "share": null,
+    "mmFromStart": null,
+    "mmToEnd": null
+   },
+   "fdp": {
+    "fromMm": 0.0,
+    "toMm": 55.53,
+    "inside": true,
+    "share": 0.602,
+    "mmFromStart": 33.44,
+    "mmToEnd": 22.09
+   },
+   "fds": {
+    "fromMm": 0.0,
+    "toMm": 38.52,
+    "inside": true,
+    "share": 0.868,
+    "mmFromStart": 33.44,
+    "mmToEnd": 5.08
+   }
+  },
+  "pos": {
+   "mmFromStart": 33.44,
+   "mmToEnd": 34.27,
+   "share": 0.494
+  },
+  "cutTrain": {
+   "startMm": [
+    0,
+    15
+   ],
+   "endMm": [
+    0,
+    8
+   ],
+   "share": 0.7
+  },
+  "farJitter": [
+   0.75,
+   1.25
+  ]
+ },
+ "typical": {
+  "distalSlices": 448,
+  "distalBelow02": 145,
+  "distalNamedMiddle": 112,
+  "fdsSlices": 1847,
+  "fdsBelow03": 532,
+  "fdsDrawnElsewhere": 354
+ }
+}

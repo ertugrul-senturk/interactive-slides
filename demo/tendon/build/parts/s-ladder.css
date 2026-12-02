@@ -1,0 +1,4 @@
+#s-ladder #ld-fig svg{overflow:visible}
+#s-ladder #ld-text{min-height:3em}
+#s-ladder .runs>div{padding:3px 0}
+#s-ladder .runs>div>b{line-height:23px}

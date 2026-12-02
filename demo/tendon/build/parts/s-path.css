@@ -1,0 +1,15 @@
+/* the content box, two halves: three ruled columns on top, then the L-wide row (text 680 | table 400) */
+#s-path .ph{position:absolute;left:80px;top:112px;width:1120px;height:484px;display:flex;flex-direction:column}
+#s-path .ph-cols{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
+#s-path .ph-col{border-top:1px solid var(--rule);padding-top:16px}
+#s-path .ph-col.ph-now{border-top-color:var(--tuned);box-shadow:inset 0 1px 0 var(--tuned)}
+#s-path .ph-col h3{font-size:24px;margin:0 0 12px}
+#s-path .ph-col p,#s-path .ph-low .col p{font-size:20.5px;line-height:1.5;margin:0 0 12px;color:var(--ink-2);text-wrap:pretty}
+#s-path .ph-low .col p{max-width:600px;color:var(--ink)}
+#s-path .ph-low{margin-top:auto;display:grid;grid-template-columns:680px 400px;column-gap:40px;align-items:start;padding-top:24px;border-top:1px solid var(--rule)}
+#s-path .ph-tab{grid-template-columns:max-content 1fr max-content;border-top:0}
+#s-path .ph-tab>*{padding-top:16px;padding-bottom:16px}
+#s-path .ph-tab>.hd{padding:0 0 8px;font-size:16px;font-weight:600;white-space:nowrap}
+#s-path .ph-tab>.fl{padding-right:16px}
+#s-path .ph-tab>.fv+.fv,#s-path .ph-tab>.hd.t{padding-left:16px}
+#s-path .ph-col p:last-child,#s-path .ph-low .col p:last-child{margin-bottom:0}

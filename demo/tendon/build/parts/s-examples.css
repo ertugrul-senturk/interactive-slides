@@ -1,0 +1,13 @@
+#s-examples .ex-pics{flex:none;display:grid;grid-template-columns:540px 540px;column-gap:40px}
+#s-examples .ex-lab{font-size:20px;line-height:24px;margin:0 0 8px;color:var(--ink)}
+#s-examples .ex-pics img{width:540px;height:270px;object-fit:cover}
+#s-examples #ex-text{min-height:4.5em}
+#s-examples .ex-side{display:flex;flex-direction:column;min-height:0}
+#s-examples .ex-side>.cap{margin:auto 0 0;line-height:1.35;white-space:nowrap}
+/* the scores of this slice: swatch and name | Dice | IoU */
+#s-examples .ex-dice{display:grid;grid-template-columns:1fr 72px 72px;column-gap:0;font-size:17px;line-height:1.3}
+#s-examples .ex-dice>*{padding:4px 0;border-bottom:1px solid var(--rule)}
+#s-examples .ex-dice>.hd{padding:0 0 6px;border-bottom:1.5px solid var(--ink);font-size:15.5px;color:var(--ink-3)}
+#s-examples .ex-dice>.hd.r,#s-examples .ex-dice>.v{text-align:right}
+#s-examples .ex-dice>.nm{color:var(--ink);white-space:nowrap}
+#s-examples .ex-dice>.v{color:var(--ink);font-weight:600}

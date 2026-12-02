@@ -1,0 +1,12 @@
+<section class="slide" id="s-tried" data-title="What did not help">
+  <h2>What did not help</h2>
+  <div class="tt">
+    <div class="tt-table num" id="td-table"></div>
+    <div class="tt-row">
+      <div class="col"><div id="td-text"></div></div>
+      <div class="tt-note" id="td-note"></div>
+    </div>
+  </div>
+  <p class="src" id="td-src"></p>
+  <aside class="notes">After finding where the Dice is lost, we tried some quick fixes. Two work on the saved masks: growing every outline a little, and letting neighboring slices vote. Two need a new training: showing every kind of finger equally often, so little and index fingers come up as often as middle fingers, and deciding the outlines on a finer grid. The last one changes the saved model so it draws more, with the amount chosen on the other people only. None of them moves the mean by more than the noise, shown as the gray band. Making the model draw more gives the largest change. It finds more of the mask, but it also marks more pixels that are not in the mask.</aside>
+</section>

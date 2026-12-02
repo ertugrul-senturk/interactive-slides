@@ -1,0 +1,14 @@
+/* one grid for all three states: the left cell holds the plate (state 1) or the chart (2, 3); the text column
+   starts at y 112 in every state so the step marker never moves */
+#s-nets .nt-left{grid-row:1/3;min-height:0}
+#s-nets .l-chart>.col{padding-top:0}
+#s-nets #nt-fig svg{overflow:visible}
+#s-nets #nt-band{height:112px}
+#s-nets #nt-chart.dense>.nm,#s-nets #nt-chart.dense>.tg,#s-nets #nt-chart.dense>.tr,#s-nets #nt-chart.dense>.x{min-height:26px}
+#s-nets #nt-chart.dense .bar{height:14px}
+#s-nets #nt-chart.dense>.nm{font-size:17px}
+#s-nets #nt-chart.dense .val,#s-nets #nt-chart.dense>.x,#s-nets #nt-chart.dense>.tg{font-size:16px;line-height:20px}
+#s-nets #nt-chart.dense>.sp{min-height:12px}
+#s-nets #nt-text p{text-wrap:pretty}
+#s-nets #nt-chart.tall>.nm,#s-nets #nt-chart.tall>.tr,#s-nets #nt-chart.tall>.x{min-height:58px}
+#s-nets #nt-facts{border-top:0}

@@ -1,0 +1,5 @@
+/* L-rows as on Next steps: the lede at y 112, then the shared rows, the last rule at 580-596 by the row padding */
+#s-unet-plan .up-page{position:absolute;left:80px;top:112px;width:1120px}
+#s-unet-plan .up-lede{font-family:var(--serif);font-size:24px;line-height:1.4;color:var(--ink-2);margin:0 0 24px}
+#s-unet-plan .up-rows .rw{padding:31px 0}
+#s-unet-plan .up-rows .rw p{max-width:600px;text-wrap:pretty}

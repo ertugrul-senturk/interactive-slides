@@ -1,0 +1,5 @@
+#s-scan #sc-fig svg{overflow:visible}
+#s-scan .sc-left{display:flex;gap:28px;align-items:flex-start;min-height:0}
+#s-scan .sc-left img{height:152px;width:auto}
+#s-scan .sc-left .key{row-gap:4px;margin-top:2px}
+#s-scan #sc-text{margin:0}

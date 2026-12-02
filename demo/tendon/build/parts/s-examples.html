@@ -1,0 +1,18 @@
+<section class="slide" id="s-examples" data-title="AI masks next to hand-made masks" data-steps="2">
+  <h2>AI masks next to hand-made masks</h2>
+  <div class="l-wide">
+    <div class="ex-pics">
+      <figure class="pic"><h3 class="ex-lab">Hand-made</h3><img class="us" id="ex-hand" alt="Hand-made masks on one slice" width="540" height="270"></figure>
+      <figure class="pic"><h3 class="ex-lab">DINOv3 model, trained without this person</h3><img class="us" id="ex-model" alt="The DINOv3 model's masks on the same slice" width="540" height="270"></figure>
+    </div>
+    <div class="row">
+      <div class="col"><p id="ex-text"></p></div>
+      <div class="ex-side">
+        <div class="ex-dice num" id="ex-dice"></div>
+        <p class="cap" id="ex-cap"></p>
+      </div>
+    </div>
+  </div>
+  <p class="src" id="ex-src"></p>
+  <aside class="notes">Here are the masks of our DINOv3 model, the context recipe the app uses, next to the hand-made ones. Same slice, same crop, and each picture comes from the model that was trained without that person. First, near the knuckle of a ring finger, where it works. The bone and both tendons match closely, and the model's outlines are smoother than the hand-drawn ones. Second, the FDS on a little finger. Here it splits into two thin bands beside the FDP, and the model draws them much thinner than the mask. The dashed part is where the lab was not sure the tendon is there, and it is not scored. Third, a joint. The model finds the DIP plate, the pad on the palm side of the last joint. Along the finger it starts and stops a little early, by less than a millimeter.</aside>
+</section>
