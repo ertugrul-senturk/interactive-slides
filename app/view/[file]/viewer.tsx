@@ -37,9 +37,9 @@ function shellOf(doc: Document): string {
     `<style>${THUMB_CSS}</style></head><body class="${attr(doc.body.className)}"><div id="stage"></div></body></html>`;
 }
 
-// A photograph of one slide: an inert copy of its markup, and what each of its canvases showed
-// (a canvas has no markup to copy; null while nothing has been drawn on it).
-type Shot = { page: HTMLTemplateElement; inks: (HTMLCanvasElement | null)[] };
+// A photograph of one slide: an inert copy of its markup, and what each of its canvases showed,
+// as an image address (a canvas has no markup to copy; null while nothing has been drawn on it).
+type Shot = { page: HTMLTemplateElement; inks: (string | null)[] };
 
 // Whether anything has been drawn on a canvas yet, judged from a 32×32 copy of it.
 let probe: CanvasRenderingContext2D | null = null;
@@ -59,14 +59,14 @@ function drawn(c: HTMLCanvasElement): boolean {
   } catch { return true; }
 }
 
-// What a canvas shows now, at most 640 px wide; null while it is empty (unless `even` then).
-function inkOf(c: HTMLCanvasElement, even = false): HTMLCanvasElement | null {
+// What a canvas shows now, as an image at most 640 px wide; null while it is empty (unless `even` then).
+function inkOf(c: HTMLCanvasElement, even = false): string | null {
   try {
     if (!c.width || !c.height || (!even && !drawn(c))) return null;
     const k = Math.min(1, 640 / c.width), ink = document.createElement("canvas");
     ink.width = Math.max(1, Math.round(c.width * k)); ink.height = Math.max(1, Math.round(c.height * k));
     ink.getContext("2d")!.drawImage(c, 0, 0, ink.width, ink.height);
-    return ink;
+    return ink.toDataURL("image/webp", 0.85);              // a browser that cannot write WebP gives PNG instead
   } catch { return null; }
 }
 
@@ -127,9 +127,14 @@ function paintThumb(shot: Shot, frame: HTMLIFrameElement) {
   const doc = frame.contentDocument, stage = doc?.getElementById("stage");
   if (!doc || !stage) return;                               // the small page has not loaded yet; it paints on load
   stage.replaceChildren(doc.importNode(shot.page.content, true));
+  // a page without scripts shows nothing of what is on a canvas, so its picture goes behind it
   stage.querySelectorAll("canvas").forEach((m, i) => {
     const ink = shot.inks[i];
-    try { if (ink) m.getContext("2d")?.drawImage(ink, 0, 0, m.width, m.height); } catch {}
+    if (!ink) return;
+    m.style.backgroundImage = `url("${ink}")`;
+    m.style.backgroundSize = "100% 100%";
+    m.style.backgroundRepeat = "no-repeat";
+    m.style.backgroundOrigin = "content-box";
   });
   frame.dataset.ready = "1";
 }
