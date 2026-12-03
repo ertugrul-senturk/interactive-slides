@@ -3220,7 +3220,7 @@ function onShow(id, fn){ const me = $('#' + id); if (!me) return; slides.forEach
   }
   $('#gt-notes').textContent = `How each of the three trained, on the same photos and the same laptop GPU, shown on one photo I held out. NeRF is the paper's vanilla model, unchanged: the 8 by 256 network with the skip connection, positional encoding, 64 coarse plus 128 fine samples; the only changes come from the hardware, 4,096 rays as four passes of 1,024 to fit 12 GB, in bfloat16. ${N.hours.toFixed(1)} hours. After 2,500 steps the shape and the brass are there and the ball is a blur; the last 75,000 steps add about one dB. Instant-NGP is my implementation of the paper's hash grid and tiny networks, partly in PyTorch, which is why it took ${I.minutes} minutes and not seconds. It gets the continents within five minutes, but the finest hash levels leave grain. Gaussian splatting is gsplat's default recipe: it starts from COLMAP's points, renders full images, and every hundred steps clones or splits Gaussians with large gradients and removes transparent ones, ending with ${fmtInt(G.gaussians)} Gaussians after ${G.minutes} minutes. The next slides compare the finished results.`;
   stepTabs('#gt-seg');
-  hooks['s-gtrain'] = draw;
+  hooks['s-gtrain'] = draw; draw(0);   // drawn at load, so the slide list's picture is complete
 })();
 
 /* ---------------- my capture: the orbit videos of NeRF and Instant-NGP, playing only while the slide is shown ---------------- */
@@ -3272,7 +3272,7 @@ const METHODS = [['nerf', 'NeRF', 'me'], ['ngp', 'Instant-NGP', ''], ['gs', 'Gau
   }
   $('#gr-notes').textContent = `Same photos, cameras, masks, held-out views and GPU for all three, so this is a fair comparison on my own data. PSNR: ${METHODS.map(([k, n]) => `${n} ${GLOBE[k].test.psnr.toFixed(2)}`).join(', ')} dB. SSIM: ${METHODS.map(([k, n]) => `${n} ${GLOBE[k].test.ssim.toFixed(3)}`).join(', ')}. LPIPS, which punishes blur most: ${METHODS.map(([k, n]) => `${n} ${GLOBE[k].test.lpips.toFixed(3)}`).join(', ')}. Instant-NGP is my implementation of the paper's model: the same 16-level hash grid with 2 to the 19 entries per level and the two small 64-wide networks, with a CUDA kernel for the hash lookup, but NeRF-style sampling instead of the paper's occupancy grid. Like the official code for photos with transparency, it trains against a random background color on every ray; against plain white it filled empty space with white fog and lost 1.4 dB. Gaussian splatting renders for an ideal pinhole camera, so all photos and renders were resampled the same way, which moves NeRF from 27.27 to 27.68 dB.`;
   stepTabs('#gr-seg');
-  hooks['s-gres'] = draw;
+  hooks['s-gres'] = draw; draw(0);
 })();
 
 /* ---------------- my capture: close-up, then the low view ---------------- */
@@ -3313,7 +3313,7 @@ const METHODS = [['nerf', 'NeRF', 'me'], ['ngp', 'Instant-NGP', ''], ['gs', 'Gau
   $('#gk-src').textContent = `My capture. Video: ${C.videoSeconds} s of HEVC at about 36 Mbit/s (its size from the bitrate). Photos: the ${C.trainPhotos} training frames as 1080 × 607 JPEG (${fmtInt(C.rawMB)} MB uncompressed). Models as stored: NeRF ${fmtInt(N.numbers)} weights at 32 bits, Instant-NGP ${fmtInt(I.numbers)} numbers at 16 bits as in the paper, Gaussian splatting ${fmtInt(G.numbers)} numbers at 32 bits (.ply). Same laptop GPU (RTX 5070 Ti) for all times.`;
   $('#gk-notes').textContent = `The practical side. Storage first. The input is a ${Math.round(C.videoMB)} MB video, or ${C.photosMB} MB of training photos. NeRF compresses the scene into ${N.megabytes} MB of network weights, smaller than the photos and able to render any viewpoint. Instant-NGP needs ${I.megabytes} MB, almost all of it the hash tables; Gaussian splatting needs the most, ${G.megabytes} MB, because every Gaussian stores 59 numbers. For training, NeRF took ${N.hours} hours, my Instant-NGP ${I.minutes} minutes and Gaussian splatting ${G.minutes} minutes on the same laptop GPU. My Instant-NGP is not the fully fused CUDA code, so the paper's seconds are not reproduced; the ratio to NeRF is the point. Rendering one image takes ${N.secondsPerFrame} seconds, ${fmtTime(I.secondsPerFrame)} and ${G.msPerFrame.toFixed(1)} milliseconds. Gaussian splatting is the only one fast enough to show live, which is the next slide.`;
   stepTabs('#gk-seg');
-  hooks['s-gcost'] = draw;
+  hooks['s-gcost'] = draw; draw(0);
 })();
 
 /* ---------------- my capture: the trained Gaussians drawn live (gs/splat-viewer.js, loaded from the capture part on) ---------------- */
