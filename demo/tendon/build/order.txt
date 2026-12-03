@@ -16,7 +16,7 @@ s-app
 s-review
 s-3d
 s-volume
-s-paper
+s-scar
 s-path
 s-next
 s-summary

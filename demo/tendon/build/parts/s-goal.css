@@ -1,7 +1,6 @@
-#s-goal #gl-fig{display:flex;align-items:flex-start}
-#s-goal #gl-fig img{width:318px;height:152px;object-fit:contain}
-#s-goal .gl-arrow{flex:none;display:block}
-#s-goal .col p{max-width:540px}
+#s-goal #gl-fig{display:flex;justify-content:center}
+#s-goal #gl-fig img{height:236px;width:auto}
+#s-goal .col p{max-width:600px}
 #s-goal .facts{align-self:start}
 #s-goal .facts>.fl.f{color:var(--frozen)}
 #s-goal .facts>.fl.t{color:var(--tuned)}

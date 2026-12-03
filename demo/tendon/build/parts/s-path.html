@@ -8,26 +8,26 @@
       </div>
       <div class="ph-col">
         <h3>Still needed</h3>
-        <p>Scans of repaired tendons with the scar labeled by the lab. We have none yet. We also need the same finger scanned at several visits, with a measure of how well it bends.</p>
+        <p>Scans of repaired tendons with the scar labeled. The lab's 2026 paper drew it on 10 visits of 3 patients; we would start there, then more patients.</p>
       </div>
       <div class="ph-col">
         <h3>Goal</h3>
-        <p>Measure the scar volume at every visit with the model, to follow how a repaired tendon heals.</p>
+        <p>Measure the scar volume at every visit with the model, as the 2026 paper did by hand, to follow how a repaired tendon heals.</p>
       </div>
     </div>
     <div class="ph-low">
       <div class="col">
         <p>The app can already give a volume to any structure it has a label for. For the scar we need new training data and a retrained model, and the app stays the same.</p>
-        <p>The scans are different from the mouse study.</p>
+        <p>Our slices are farther apart than in both papers.</p>
       </div>
       <div class="facts ph-tab">
-        <span class="hd"></span><span class="hd f">Mouse study, 2019</span><span class="hd t">Human fingers, now</span>
-        <span class="fl">Images</span><span class="fv" id="ph-m-img">105 lengthwise</span><span class="fv" id="ph-h-img">286–478 cross-sections</span>
-        <span class="fl">Apart</span><span class="fv" id="ph-m-gap">0.04 mm</span><span class="fv" id="ph-h-gap">0.16–0.17 mm</span>
-        <span class="fl">Covering</span><span class="fv" id="ph-m-len">4 mm</span><span class="fv" id="ph-h-len">46–80 mm</span>
+        <span class="hd"></span><span class="hd f">Mice, 2019</span><span class="hd f">Patients, 2026</span><span class="hd t">Our scans</span>
+        <span class="fl">Slices</span><span class="fv" id="ph-m-img">105 lengthwise</span><span class="fv">every frame, across</span><span class="fv" id="ph-h-img">286–478 across</span>
+        <span class="fl">Apart</span><span class="fv" id="ph-m-gap">0.04 mm</span><span class="fv">about 0.06 mm</span><span class="fv" id="ph-h-gap">0.16–0.17 mm</span>
+        <span class="fl">Covering</span><span class="fv" id="ph-m-len">4 mm</span><span class="fv">whole tendon</span><span class="fv" id="ph-h-len">46–80 mm</span>
       </div>
     </div>
   </div>
-  <p class="src">Mouse study: Ackerman et al. 2019, 70 MHz probe, scar outlined by hand in Amira. Human fingers: the <span id="ph-n">16</span> labeled scans, range over scans.</p>
-  <aside class="notes">This slide compares where we are with what the mouse study measured. Today we have healthy fingers from six volunteers. The model outlines seven structures, the three bones, the two tendons and the two volar plates, and the app turns them into tendon volumes and bone lengths. What we still need is data. We need scans of repaired tendons with the scar labeled by the lab, and we have none yet. We also need the same finger scanned at several visits, with a measure of how well it bends. The measuring part is ready. The app gives a volume to any labeled structure, so for the scar we need new training data and a retrained model. The scans themselves are different. The mice were imaged lengthwise over four millimeters. The fingers are imaged in cross-sections about four times farther apart, over about 4.5 to 9.5 centimeters. For the fingers, the table gives the range over the 16 scans: labeled slices per scan, mean spacing and labeled length.</aside>
+  <p class="src">Mice: Ackerman et al. 2019, 70 MHz probe. Patients: Li et al. 2027, 15–6 MHz probe. Ours: the <span id="ph-n">16</span> labeled scans, range over scans.</p>
+  <aside class="notes">This slide compares where we are with the lab's two scar papers. Today we have healthy fingers from six volunteers. The model outlines seven structures, the three bones, the two tendons and the two volar plates, and the app turns them into tendon volumes and bone lengths. What we still need is data: scans of repaired tendons with the scar labeled. The lab's 2026 paper already drew the scar by hand on 10 visits of three patients, scanned in 2019 and 2020, so those scans are where we would start, before more patients. We also need range of motion at each visit, which that study recorded. The measuring part is ready. The app gives a volume to any labeled structure, so for the scar we need training data and a retrained model, and the app stays the same. The scans differ. The mice were imaged lengthwise over four millimeters, 40 micrometers apart. The 2026 paper kept every frame, about 0.06 millimeters apart, from 1.9 millimeters a second at 30 frames a second. Our labeled slices are every second frame, 0.16 to 0.17 millimeters apart by the scanner's own position record, over about 4.5 to 9.5 centimeters. That works out to about 0.08 millimeters a frame, a little more than the paper's 0.06, so the probe may move faster now; that is a question for the lab. The table gives the range over our 16 scans: labeled slices per scan, mean spacing and labeled length.</aside>
 </section>

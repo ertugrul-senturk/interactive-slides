@@ -4,3 +4,4 @@
 #s-refs .rf p{font-size:19.5px;line-height:1.45;margin:0 0 12px;max-width:760px;padding-left:24px;text-indent:-24px;color:var(--ink-2);text-wrap:pretty}
 #s-refs .rf p:last-child{margin-bottom:0}
 #s-refs .rf .au,#s-refs .rf i{color:var(--ink)}
+#s-refs .rf a{color:var(--tuned);text-decoration:underline;text-underline-offset:3px}

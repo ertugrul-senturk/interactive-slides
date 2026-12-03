@@ -7,7 +7,8 @@
 <title>Measuring finger tendons from ultrasound</title>
 <meta name="citation" content="Project report, December 2026">
 <meta name="summary" content="A model that outlines the flexor tendons and bones on every slice of a finger ultrasound scan, and an app that turns the masks into a 3D model and tendon volumes. This report covers what 8 labeled fingers can show, what did not work, and the plan toward measuring scar after tendon repair.">
-<meta name="paper" content="https://pmc.ncbi.nlm.nih.gov/articles/PMC6816309/">
+<meta name="paper" content="https://pmc.ncbi.nlm.nih.gov/articles/PMC6816309/" data-label="2019 mouse paper">
+<meta name="paper" content="/decks/2026-12-tendon/paper/li2027-motorized-3d-ultrasound.pdf" data-label="2026 human paper">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400;1,600&family=Source+Code+Pro:wght@400;500&display=swap">
@@ -222,10 +223,9 @@ html.deck-static .maskbtn{display:none}
 #s-title #title-3d canvas{display:block}
 
 /* ---------- s-goal ---------- */
-#s-goal #gl-fig{display:flex;align-items:flex-start}
-#s-goal #gl-fig img{width:318px;height:152px;object-fit:contain}
-#s-goal .gl-arrow{flex:none;display:block}
-#s-goal .col p{max-width:540px}
+#s-goal #gl-fig{display:flex;justify-content:center}
+#s-goal #gl-fig img{height:236px;width:auto}
+#s-goal .col p{max-width:600px}
 #s-goal .facts{align-self:start}
 #s-goal .facts>.fl.f{color:var(--frozen)}
 #s-goal .facts>.fl.t{color:var(--tuned)}
@@ -416,14 +416,27 @@ html.deck-static .maskbtn{display:none}
 #s-volume .vo-table tbody.bones td:first-child{color:var(--ink)}
 #s-volume .vo-table i.sw{width:12px;height:12px;margin-right:8px;vertical-align:-1px}
 
-/* ---------- s-paper ---------- */
-#s-paper #pa-chart>.nm,#s-paper #pa-chart>.tr{min-height:76px}
-#s-paper #pa-chart .bar{height:32px}
-#s-paper #pa-chart .pm{font-weight:400;font-size:16px;color:var(--ink-2)}
-#s-paper .l-chart>.col{padding-top:38px}
-#s-paper #pa-fig .plate{display:flex;justify-content:center}
-#s-paper #pa-fig img{width:auto;height:260px}
-#s-paper #pa-band{height:96px}
+/* ---------- s-scar ---------- */
+/* one plate and one text row; each step shows only its own [data-k] pieces */
+#s-scar [data-k]:not(.on){display:none!important}
+#s-scar #sc-fig{height:300px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+#s-scar .sc-pics{display:flex;align-items:flex-start}
+#s-scar .sc-pics img{width:318px;height:152px;object-fit:contain}
+#s-scar .sc-arrow{flex:none;display:block}
+#s-scar .sc-one img{height:220px;width:auto}
+#s-scar .sc-flow{display:flex;align-items:center}
+#s-scar .sc-box{width:220px;height:150px;box-sizing:border-box;background:var(--white);border:1.5px solid var(--ink);border-radius:3px;padding:16px;display:flex;flex-direction:column;gap:8px}
+#s-scar .sc-box b{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2;color:var(--ink)}
+#s-scar .sc-box span{font-size:17px;line-height:1.4;color:var(--ink-2)}
+#s-scar .sc-box.t{border-color:var(--tuned);background:var(--tuned-wash)}
+#s-scar .sc-box.t b{color:var(--tuned)}
+#s-scar .col p{max-width:600px}
+#s-scar .facts{align-self:start}
+#s-scar .facts>.fl.t{color:var(--tuned)}
+#s-scar .sc-tab{grid-template-columns:1fr max-content max-content}
+#s-scar .sc-tab>.hd{font-size:16px;font-weight:600;color:var(--ink-2);padding:0 0 8px}
+#s-scar .sc-tab>.hd+.hd,#s-scar .sc-tab>.fv{padding-left:16px}
+#s-scar .sc-tab>.fv,#s-scar .sc-tab>.hd+.hd{text-align:right;padding-left:32px}
 
 /* ---------- s-path ---------- */
 /* the content box, two halves: three ruled columns on top, then the L-wide row (text 680 | table 400) */
@@ -433,13 +446,13 @@ html.deck-static .maskbtn{display:none}
 #s-path .ph-col.ph-now{border-top-color:var(--tuned);box-shadow:inset 0 1px 0 var(--tuned)}
 #s-path .ph-col h3{font-size:24px;margin:0 0 12px}
 #s-path .ph-col p,#s-path .ph-low .col p{font-size:20.5px;line-height:1.5;margin:0 0 12px;color:var(--ink-2);text-wrap:pretty}
-#s-path .ph-low .col p{max-width:600px;color:var(--ink)}
-#s-path .ph-low{margin-top:auto;display:grid;grid-template-columns:680px 400px;column-gap:40px;align-items:start;padding-top:24px;border-top:1px solid var(--rule)}
-#s-path .ph-tab{grid-template-columns:max-content 1fr max-content;border-top:0}
+#s-path .ph-low .col p{max-width:500px;color:var(--ink)}
+#s-path .ph-low{margin-top:auto;display:grid;grid-template-columns:500px 580px;column-gap:40px;align-items:start;padding-top:24px;border-top:1px solid var(--rule)}
+#s-path .ph-tab{grid-template-columns:max-content repeat(3,1fr);border-top:0}
 #s-path .ph-tab>*{padding-top:16px;padding-bottom:16px}
 #s-path .ph-tab>.hd{padding:0 0 8px;font-size:16px;font-weight:600;white-space:nowrap}
 #s-path .ph-tab>.fl{padding-right:16px}
-#s-path .ph-tab>.fv+.fv,#s-path .ph-tab>.hd.t{padding-left:16px}
+#s-path .ph-tab>.fv+.fv,#s-path .ph-tab>.hd+.hd+.hd{padding-left:16px}
 #s-path .ph-col p:last-child,#s-path .ph-low .col p:last-child{margin-bottom:0}
 
 /* ---------- s-next ---------- */
@@ -472,6 +485,7 @@ html.deck-static .maskbtn{display:none}
 #s-refs .rf p{font-size:19.5px;line-height:1.45;margin:0 0 12px;max-width:760px;padding-left:24px;text-indent:-24px;color:var(--ink-2);text-wrap:pretty}
 #s-refs .rf p:last-child{margin-bottom:0}
 #s-refs .rf .au,#s-refs .rf i{color:var(--ink)}
+#s-refs .rf a{color:var(--tuned);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -487,30 +501,27 @@ html.deck-static .maskbtn{display:none}
   <aside class="notes">This is a report on our finger tendon project. The lab scans fingers with ultrasound, and we want to measure the flexor tendons, the ones that bend the finger. A model outlines the tendons and bones on every slice of a scan, and an app turns those outlines into a 3D model and tendon volumes. On the right is the 3D model of one real finger. Today we have 16 labeled scans of 14 fingers, a model that is useful but limited, and a final goal that is not reached yet.</aside>
 </section>
 
-<section class="slide" id="s-goal" data-title="Replicating the 2019 scar volume study">
-  <h2>Replicating the 2019 scar volume study</h2>
+<section class="slide" id="s-goal" data-title="Automating the lab's scar volume measurement">
+  <h2>Automating the lab's scar volume measurement</h2>
   <div class="l-wide">
     <div class="plate" id="gl-fig">
-      <figure class="pic"><img class="us" src="2026-12-tendon/paper/fig1-c.jpg" alt="Ultrasound image of a healing mouse tendon, seen lengthwise"><p class="cap">Ultrasound, 14 days after the repair</p></figure>
-      <svg class="gl-arrow" width="58" height="152" aria-hidden="true"></svg>
-      <figure class="pic"><img class="us" src="2026-12-tendon/paper/fig1-d.jpg" alt="The same image outlined by hand: skin, tendon, bone and scar"><p class="cap">Outlined by hand: tendon pink, scar blue</p></figure>
-      <svg class="gl-arrow" width="58" height="152" aria-hidden="true"></svg>
-      <figure class="pic"><img class="us" src="2026-12-tendon/paper/fig1-e2.jpg" alt="The scar in 3D with its volume"><p class="cap">All slices together: the scar and its volume</p></figure>
+      <figure class="pic"><img src="2026-12-tendon/paper/li2027-fig3.jpg" alt="Left: a cross-section of a repaired finger outlined by hand, with skin, FDP, FDS, scar and bone. Right: the scar and tendon of one patient in 3D at weeks 5 and 7, with the scar volume"><p class="cap">Repaired human finger, outlined by hand on every cross-section (A), and the scar in 3D at two visits (B)</p></figure>
     </div>
     <div class="row">
       <div class="col">
-        <p id="gl-text">After a flexor tendon repair, scar can grow around the tendon and stop the finger from bending. Some patients then need another operation. In 2019 the lab outlined this scar by hand on ultrasound in mice, and its volume followed how well the toe bent.</p>
-        <p>We aim to make the same measurement in human fingers, automatically, so that ultrasound alone could help tell who needs another surgery. So far we only have scans of healthy fingers.</p>
+        <p id="gl-text">After a flexor tendon repair, scar can stick the tendon down and stop the finger from bending; about 6 in 100 repairs need another operation. The lab measures this scar as a volume on ultrasound, in mice in 2019 and now in three patients.</p>
+        <p>Both papers outline the scar by hand and name automatic outlining as the next step. That is our aim. So far we only have scans of healthy fingers.</p>
       </div>
       <div class="facts">
-        <span class="fl f">2019 study</span><span class="fv">mice only, scar outlined by hand</span>
+        <span class="fl f">2019</span><span class="fv">mice, scar outlined by hand</span>
+        <span class="fl f">2026</span><span class="fv">3 patients, outlined by hand</span>
         <span class="fl t">Our aim</span><span class="fv">human fingers, outlined by a model</span>
         <span class="fl">Today</span><span class="fv">healthy fingers only, no scar yet</span>
       </div>
     </div>
   </div>
-  <p class="src">Ackerman et al. 2019, Fig. 1 C, D and E′: mouse hind paw, flexor digitorum longus tendon, 14 days after repair.</p>
-  <aside class="notes">This project tries to replicate the lab's 2019 scar volume study. When a flexor tendon is cut and repaired, scar grows around the repair. If it grows too much it sticks the tendon down, the finger stops bending, and some patients need another operation. In 2019 the lab tested this in mice only, with no human scans: they outlined the scar by hand on ultrasound, slice by slice, and its volume followed how well the toe could bend. These pictures are from that paper, left to right: the ultrasound image, the same image outlined by hand with the scar in blue, and the scar in 3D with its volume. We aim to make the same measurement in human fingers with a model instead of by hand, so that one day an ultrasound scan alone could help decide who needs another surgery. That is the aim, not a result. So far we only have scans of healthy fingers, so there is no scar to measure yet.</aside>
+  <p class="src">Li, Myers, Glaser, Loiselle &amp; Ketonis 2027, J Hand Surg Glob Online, Fig. 3 (CC BY-NC-ND 4.0): zone II flexor tendon repair, patient C.</p>
+  <aside class="notes">This project automates a measurement the lab already makes by hand. When a flexor tendon is cut and repaired, scar grows around the repair. If it grows too much it sticks the tendon down and the finger stops bending; pooled series report another operation in about 6 percent of repairs. The lab measures this scar as a volume on ultrasound. In 2019 they did it in mice. In their new paper, published this fall in the Journal of Hand Surgery Global Online, they did it in people: a motorized probe like the one behind our scans, three patients after a zone II repair, scanned at several visits. The figure is from that paper. On the left, one cross-section of a repaired finger, with skin, the two tendons, the scar and the bone outlined by hand, one slice at a time. On the right, the scar of one patient in 3D at weeks 5 and 7, with its volume. Both papers say the hand outlining is the bottleneck and name automatic outlining, with machine learning, as the next step. That is our aim: the same measurement in human fingers, drawn by a model. That is the aim, not a result. So far we only have scans of healthy fingers, so there is no scar to measure yet.</aside>
 </section>
 
 <section class="slide" id="s-scan" data-title="What one scan contains" data-steps="2">
@@ -812,20 +823,67 @@ html.deck-static .maskbtn{display:none}
   <aside class="notes">First, the idea. Each pixel has a known size, so the FDP mask on one slice gives an area in square millimeters. Each slice stands for a thin slab of tissue that reaches halfway to its neighbors. Area times slab thickness gives a small volume, about one cubic millimeter here, and adding all slabs along the finger gives the tendon volume. On this slice the neighbors are 0.169 and 0.164 millimeters away, so its slab is 0.1666 millimeters thick. The app uses the same arithmetic. Second, where the two sizes come from. The pixel size comes from the depth ruler the scanner prints in every frame, and the slab thickness from the scanner's record of where the probe was for each frame. The pixel sizes typed into Amira for the first eight labeled scans were a few percent off. Third, the check. Three different ways of computing the volume agree within 1.4 percent. Bones get only a length, because ultrasound shows only the bone's surface.</aside>
 </section>
 
-<section class="slide" id="s-paper" data-title="Scar tissue volume in the 2019 paper">
-  <h2>Scar tissue volume in the 2019 paper</h2>
-  <div class="l-chart">
-    <div class="chart" id="pa-chart"></div>
-    <div class="col">
-      <figure class="pic" id="pa-fig">
-        <div class="plate tight"><img src="2026-12-tendon/paper/fig3b-stv-flexion.png" alt="The paper's scatter plot: more scar tissue volume goes with a smaller bending angle of the toe" width="601" height="510"></div>
-        <p class="cap" id="pa-cap"></p>
-      </figure>
+<section class="slide" id="s-scar" data-title="Scar after a tendon repair, and where a model helps" data-steps="2">
+  <h2>Scar after a tendon repair, and where a model helps</h2>
+  <div class="l-wide">
+    <div class="plate" id="sc-fig">
+      <div class="sc-pics" data-k="0">
+        <figure class="pic"><img class="us" src="2026-12-tendon/paper/fig1-c.jpg" alt="Ultrasound of a healing mouse tendon, seen lengthwise"><p class="cap">Ultrasound, 14 days after the repair</p></figure>
+        <svg class="sc-arrow" width="58" height="152" aria-hidden="true"></svg>
+        <figure class="pic"><img class="us" src="2026-12-tendon/paper/fig1-d.jpg" alt="The same image outlined by hand: tendon pink, scar blue"><p class="cap">Outlined by hand: tendon pink, scar blue</p></figure>
+        <svg class="sc-arrow" width="58" height="152" aria-hidden="true"></svg>
+        <figure class="pic"><img class="us" src="2026-12-tendon/paper/fig1-e2.jpg" alt="The scar in 3D with its volume"><p class="cap">All slices together: the scar volume</p></figure>
+      </div>
+      <figure class="pic sc-one" data-k="1"><img src="2026-12-tendon/paper/li2027-fig4.png" alt="Two line plots over the weeks after surgery for patients A, B and C: active flexion (A) and scar tissue volume (B)" width="1630" height="572"><p class="cap">Three patients after a zone II repair: bending (A) and scar volume (B), weeks after the repair</p></figure>
+      <div class="sc-flow" data-k="2">
+        <div class="sc-box"><b>Scan</b><span>at every therapy visit</span></div>
+        <svg class="sc-arrow sm" width="48" height="40" aria-hidden="true"></svg>
+        <div class="sc-box t"><b>Model outlines</b><span>scar, tendons and bone on every slice</span></div>
+        <svg class="sc-arrow sm" width="48" height="40" aria-hidden="true"></svg>
+        <div class="sc-box"><b>Scar volume</b><span>measured the same way each visit</span></div>
+        <svg class="sc-arrow sm" width="48" height="40" aria-hidden="true"></svg>
+        <div class="sc-box"><b>Early flag</b><span>scar that stays high, as in patient C</span></div>
+      </div>
     </div>
-    <div class="band" id="pa-band"></div>
+    <div class="row">
+      <div class="col"><div id="sc-text">
+        <div data-k="0">
+          <p>A repaired tendon heals with new tissue, and some grows around it: the scar. Where scar sticks the tendon to its sheath, the tendon cannot glide and the finger cannot fully bend.</p>
+          <p>In the 2019 mouse study, more scar meant a toe that bent less.</p>
+        </div>
+        <div data-k="1">
+          <p>As the scar shrank, the finger bent more. Patient C, whose scar stayed the largest, recovered slowest: 144° of a full 270° at week 27.</p>
+          <p>So scar volume on ultrasound shows how a repair heals, which bending alone can hide behind pain, swelling or effort.</p>
+        </div>
+        <div data-k="2">
+          <p>What we automate is the outlining: drawing the scar, tendons and bone on every slice of a scan. Today one person does this by hand; the volume then follows by adding up the slices.</p>
+          <p>With a model every visit gets a scar volume, and a finger like patient C might be flagged early.</p>
+        </div>
+      </div></div>
+      <div class="facts" data-k="0">
+        <span class="fl">Scar</span><span class="fv">new tissue around the repair</span>
+        <span class="fl">Adhesion</span><span class="fv">scar that holds the tendon down</span>
+        <span class="fl">Bad adhesions</span><span class="fv">about 4 in 100 repairs</span>
+        <span class="fl">Operated again</span><span class="fv">about 6 in 100 repairs</span>
+      </div>
+      <div class="facts sc-tab" data-k="1">
+        <span class="hd">Patient</span><span class="hd">Most scar</span><span class="hd">Last bending</span>
+        <span class="fl">A, both tendons</span><span class="fv num">16.5 mm³</span><span class="fv num">206°, week 14</span>
+        <span class="fl">B, FDP only</span><span class="fv num">20.5 mm³</span><span class="fv num">158°, week 7</span>
+        <span class="fl">C, both, crush</span><span class="fv num">63.2 mm³</span><span class="fv num">144°, week 27</span>
+      </div>
+      <div class="facts" data-k="2">
+        <span class="fl">By hand</span><span class="fv">one person, every slice</span>
+        <span class="fl">Two readers</span><span class="fv">16% apart, in mice</span>
+        <span class="fl t">Model</span><span class="fv">same rules on every scan</span>
+        <span class="fl">Still open</span><span class="fv">does scar volume predict the outcome?</span>
+      </div>
+    </div>
   </div>
-  <p class="src">Ackerman et al. 2019, J Orthop Res. Left: values from its text, redrawn; whiskers: the paper’s ± values. Right: its Fig. 3B.</p>
-  <aside class="notes">This is what the lab's 2019 paper found. It is a mouse study only; no human fingers were scanned. They cut and repaired a flexor tendon in the hind paw and scanned the same mice on days 7, 14, 20 and 28. On the left are their scar volumes, about one to one and a half cubic millimeters, largest on day 20 and lower again by day 28. On the right is their own plot, days 14 and 28 pooled. The more scar, the less the toe could bend, with an R squared of 0.70. They also checked the method. The ultrasound volume was within about 11 percent of the volume from tissue sections, and two people outlining the same scans differed by about 16 percent. The authors say the outlining by hand is slow and should be automated, and that it is still open whether the method carries over to clinical ultrasound in people. That is the step we are trying to take. The scanner was a 70 megahertz probe, with 105 lengthwise images 40 micrometers apart over 4 millimeters, and every scar was outlined by hand in Amira. The paper does not say whether its plus-minus values are standard deviations or standard errors.</aside>
+  <p class="src" data-k="0">Ackerman et al. 2019, J Orthop Res, Fig. 1 C, D, E′ (mouse, day 14). Rates: pooled series cited by Li et al. 2027.</p>
+  <p class="src" data-k="1">Li, Myers, Glaser, Loiselle &amp; Ketonis 2027, J Hand Surg Glob Online 9:101195, Fig. 4 and text (CC BY-NC-ND 4.0).</p>
+  <p class="src" data-k="2">Limits as listed by Li et al. 2027; two-reader difference from Ackerman et al. 2019.</p>
+  <aside class="notes">This slide puts the two lab papers together and says what scar is, who did worse, and where a model could help. First, what scar is. A cut tendon heals by making new tissue. Some of it grows around the tendon instead of inside it, and that is the scar. Where scar sticks the tendon to the sheath it glides in, we call it an adhesion: the tendon cannot slide, so the finger cannot fully bend. In the series the 2026 paper cites, about 4 in 100 repairs get bad adhesions and about 6 in 100 are operated again; for adhesions that second operation frees the tendon from the scar, called tenolysis. The pictures are from the 2019 mouse study: the ultrasound, the scar outlined in blue, and the scar in 3D. In mice, more scar went with a toe that bent less, R squared 0.70. Second, people. In the 2026 paper three patients came to every visit, all with a zone II cut of the small finger. Patient C had a crush injury and both tendons repaired. The scar peaked at 63 cubic millimeters at week 5, stayed the largest, and at week 27 the finger bent 144 degrees of about 270. Patient A lost most of the scar and reached 206 degrees by week 14. Patient B had only the FDP repaired and recovered fastest, even though the scar shrank least, so volumes are hard to compare between different repairs. The point of the paper: as the scar shrank the finger bent more, so scar volume on ultrasound shows how a repair heals, and bending alone can be hidden by pain, swelling or effort. With three patients it has no statistics, and it reports no second operation for any of them. Third, the model, and what exactly we automate: the outlining. The volume itself is simple arithmetic, area on each slice times slice thickness, added up. The slow part is drawing the scar, tendons and bone on every one of hundreds of slices. Today one trained person outlines every slice by hand, so scar volume stays a research task, not a routine at every therapy visit, and nobody has checked how well two people agree in humans; in mice two readers were 16 percent apart. A model outlines every scan the same way without hand work, so the scar volume could be followed at every visit. It might flag a finger like patient C early, while the therapy can still change or a tenolysis can be planned. That is a might: we first need scans with scar labels to train on, and then many more patients to show that scar volume predicts the outcome.</aside>
 </section>
 
 <section class="slide" id="s-path" data-title="From healthy fingers to repaired tendons">
@@ -838,28 +896,28 @@ html.deck-static .maskbtn{display:none}
       </div>
       <div class="ph-col">
         <h3>Still needed</h3>
-        <p>Scans of repaired tendons with the scar labeled by the lab. We have none yet. We also need the same finger scanned at several visits, with a measure of how well it bends.</p>
+        <p>Scans of repaired tendons with the scar labeled. The lab's 2026 paper drew it on 10 visits of 3 patients; we would start there, then more patients.</p>
       </div>
       <div class="ph-col">
         <h3>Goal</h3>
-        <p>Measure the scar volume at every visit with the model, to follow how a repaired tendon heals.</p>
+        <p>Measure the scar volume at every visit with the model, as the 2026 paper did by hand, to follow how a repaired tendon heals.</p>
       </div>
     </div>
     <div class="ph-low">
       <div class="col">
         <p>The app can already give a volume to any structure it has a label for. For the scar we need new training data and a retrained model, and the app stays the same.</p>
-        <p>The scans are different from the mouse study.</p>
+        <p>Our slices are farther apart than in both papers.</p>
       </div>
       <div class="facts ph-tab">
-        <span class="hd"></span><span class="hd f">Mouse study, 2019</span><span class="hd t">Human fingers, now</span>
-        <span class="fl">Images</span><span class="fv" id="ph-m-img">105 lengthwise</span><span class="fv" id="ph-h-img">286–478 cross-sections</span>
-        <span class="fl">Apart</span><span class="fv" id="ph-m-gap">0.04 mm</span><span class="fv" id="ph-h-gap">0.16–0.17 mm</span>
-        <span class="fl">Covering</span><span class="fv" id="ph-m-len">4 mm</span><span class="fv" id="ph-h-len">46–80 mm</span>
+        <span class="hd"></span><span class="hd f">Mice, 2019</span><span class="hd f">Patients, 2026</span><span class="hd t">Our scans</span>
+        <span class="fl">Slices</span><span class="fv" id="ph-m-img">105 lengthwise</span><span class="fv">every frame, across</span><span class="fv" id="ph-h-img">286–478 across</span>
+        <span class="fl">Apart</span><span class="fv" id="ph-m-gap">0.04 mm</span><span class="fv">about 0.06 mm</span><span class="fv" id="ph-h-gap">0.16–0.17 mm</span>
+        <span class="fl">Covering</span><span class="fv" id="ph-m-len">4 mm</span><span class="fv">whole tendon</span><span class="fv" id="ph-h-len">46–80 mm</span>
       </div>
     </div>
   </div>
-  <p class="src">Mouse study: Ackerman et al. 2019, 70 MHz probe, scar outlined by hand in Amira. Human fingers: the <span id="ph-n">16</span> labeled scans, range over scans.</p>
-  <aside class="notes">This slide compares where we are with what the mouse study measured. Today we have healthy fingers from six volunteers. The model outlines seven structures, the three bones, the two tendons and the two volar plates, and the app turns them into tendon volumes and bone lengths. What we still need is data. We need scans of repaired tendons with the scar labeled by the lab, and we have none yet. We also need the same finger scanned at several visits, with a measure of how well it bends. The measuring part is ready. The app gives a volume to any labeled structure, so for the scar we need new training data and a retrained model. The scans themselves are different. The mice were imaged lengthwise over four millimeters. The fingers are imaged in cross-sections about four times farther apart, over about 4.5 to 9.5 centimeters. For the fingers, the table gives the range over the 16 scans: labeled slices per scan, mean spacing and labeled length.</aside>
+  <p class="src">Mice: Ackerman et al. 2019, 70 MHz probe. Patients: Li et al. 2027, 15–6 MHz probe. Ours: the <span id="ph-n">16</span> labeled scans, range over scans.</p>
+  <aside class="notes">This slide compares where we are with the lab's two scar papers. Today we have healthy fingers from six volunteers. The model outlines seven structures, the three bones, the two tendons and the two volar plates, and the app turns them into tendon volumes and bone lengths. What we still need is data: scans of repaired tendons with the scar labeled. The lab's 2026 paper already drew the scar by hand on 10 visits of three patients, scanned in 2019 and 2020, so those scans are where we would start, before more patients. We also need range of motion at each visit, which that study recorded. The measuring part is ready. The app gives a volume to any labeled structure, so for the scar we need training data and a retrained model, and the app stays the same. The scans differ. The mice were imaged lengthwise over four millimeters, 40 micrometers apart. The 2026 paper kept every frame, about 0.06 millimeters apart, from 1.9 millimeters a second at 30 frames a second. Our labeled slices are every second frame, 0.16 to 0.17 millimeters apart by the scanner's own position record, over about 4.5 to 9.5 centimeters. That works out to about 0.08 millimeters a frame, a little more than the paper's 0.06, so the probe may move faster now; that is a question for the lab. The table gives the range over our 16 scans: labeled slices per scan, mean spacing and labeled length.</aside>
 </section>
 
 <section class="slide" id="s-next" data-title="Next steps">
@@ -868,10 +926,10 @@ html.deck-static .maskbtn{display:none}
     <div class="rw"><div class="rk">Finish the mask review</div><p>The lab has checked <span class="num" id="nx-decided">69</span> of the <span class="num" id="nx-listed">263</span> slices where the masks and the model disagree most. The corrected masks go into the next training, and new scans can be reviewed in the app.</p></div>
     <div class="rw"><div class="rk">2D in the app for now</div><p>The app runs the 2D context model trained on all <span class="num" id="nx-n">16</span> scans. The 3D networks score slightly higher, but they take much longer to train and about 5 times longer to run, so we may switch later with more data.</p></div>
     <div class="rw"><div class="rk">More scans where they help</div><p>With more training scans the FDS and the two plates still improve. Little and index fingers are the weakest, and we have only <span class="num" id="nx-little">2</span> and <span class="num" id="nx-index">3</span> of them.</p></div>
-    <div class="rw"><div class="rk">Repaired tendons</div><p>We need scans of repaired fingers with the scar labeled by the lab. Then we can measure scar volume at each visit, like the 2019 mouse study did by hand.</p></div>
+    <div class="rw"><div class="rk">Repaired tendons</div><p>The lab's 2026 paper has scar drawn by hand on 10 visits of 3 patients. With those scans the model can learn the scar and measure it at each visit.</p></div>
   </div>
   <p class="src">Review list: stretches where the hand-made masks and the context model with each person held out disagree most, <span id="nx-src-listed">263</span> slices in <span id="nx-groups">103</span> groups.</p>
-  <aside class="notes">Four things come next. First, the masks. The lab has started to review the 263 slices where the masks and the model disagree most, and 69 are done. The corrected masks go into the next training, and from now on a scan with masks can be reviewed inside the app. Second, the model. The app runs the 2D context model trained on all 16 scans. The 3D networks score slightly higher, but training takes far longer and running takes about five times longer on a GPU. With this little data the gain is small, so we stay with 2D now and may switch to 3D later. Third, more scans. The learning curve shows the FDS and the plates still improve, and little and index fingers are the weakest, with only two and three of them. Fourth, repaired tendons with the scar labeled, which is the lab's goal. Then we can measure scar volume at each visit, like the 2019 mouse study did by hand.</aside>
+  <aside class="notes">Four things come next. First, the masks. The lab has started to review the 263 slices where the masks and the model disagree most, and 69 are done. The corrected masks go into the next training, and from now on a scan with masks can be reviewed inside the app. Second, the model. The app runs the 2D context model trained on all 16 scans. The 3D networks score slightly higher, but training takes far longer and running takes about five times longer on a GPU. With this little data the gain is small, so we stay with 2D now and may switch to 3D later. Third, more scans. The learning curve shows the FDS and the plates still improve, and little and index fingers are the weakest, with only two and three of them. Fourth, repaired tendons with the scar labeled, which is the lab's goal. The lab's 2026 human paper already drew the scar by hand on ten visits of three patients, and it names automatic outlining as its next step. Those scans are the first we would ask for: with them the model can learn the scar and measure it at each visit.</aside>
 </section>
 
 <section class="slide" id="s-summary" data-title="Summary">
@@ -885,11 +943,11 @@ html.deck-static .maskbtn{display:none}
     <p id="su-d3">More scans still help the FDS and the plates. Five quick fixes did not move the mean beyond the noise.</p>
     <p>More scans of little and index fingers, to help the FDS and the plates.</p>
     <p id="su-d4">3D networks are slightly better, 0.69 against 0.68 Dice, but much slower, so the app stays 2D for now.</p>
-    <p>Scans of repaired tendons with the scar labeled by the lab.</p>
+    <p>Ask the lab for the scar-labeled scans of its 2026 paper, then more repaired fingers.</p>
     <p>An app where the model draws every slice and a person corrects it. It also builds the 3D model and measures tendon volume.</p>
-    <p>Measure scar volume at every visit with the model, like the 2019 mouse study did by hand.</p>
+    <p>Measure scar volume at every visit with the model, as the lab's 2026 paper did by hand in three patients.</p>
   </div>
-  <aside class="notes" id="su-notes">To sum up what is done. We have 16 labeled scans of 14 healthy fingers from six people, now with the two volar plates. The 2D context model reaches 0.68 Dice on people it never saw, and 0.77 on the FDP. More scans still help the FDS and the plates. The quick fixes we tried did not help, but using the plates to mark the joints improves the distal bone. The 3D networks are slightly better, but they are much slower to train and to run, so the app uses the 2D model for now. And we have the app itself. Next, we finish checking the masks with the lab, add more scans where they help, and then move to repaired tendons with the scar labeled. The goal is to measure scar volume at every visit, like the 2019 mouse study did by hand. Now let me show you the app.</aside>
+  <aside class="notes" id="su-notes">To sum up what is done. We have 16 labeled scans of 14 healthy fingers from six people, now with the two volar plates. The 2D context model reaches 0.68 Dice on people it never saw, and 0.77 on the FDP. More scans still help the FDS and the plates. The quick fixes we tried did not help, but using the plates to mark the joints improves the distal bone. The 3D networks are slightly better, but they are much slower to train and to run, so the app uses the 2D model for now. And we have the app itself. Next, we finish checking the masks with the lab, add more scans where they help, and then move to repaired tendons with the scar labeled. The goal is to measure scar volume at every visit with the model, as the lab's 2026 paper did by hand in three patients. Now let me show you the app.</aside>
 </section>
 
 <section class="slide" id="s-demo" data-title="Tendon Segmenter, demo" data-steps="5">
@@ -919,8 +977,9 @@ html.deck-static .maskbtn{display:none}
 <section class="slide" id="s-refs" data-title="References">
   <h2>References</h2>
   <div class="rows4 rf-rows">
-    <div class="rw"><div class="rk">The lab's study</div><div class="rf">
+    <div class="rw"><div class="rk">The lab's studies</div><div class="rf">
       <p><span class="au">Ackerman, Studentsova, Myers, Buckley, Richards &amp; Loiselle 2019.</span> <i>Non-invasive ultrasound quantification of scar tissue volume identifies early functional changes during tendon healing.</i> Journal of Orthopaedic Research 37(11):2476–2485.</p>
+      <p><span class="au">Li, Myers, Glaser, Loiselle &amp; Ketonis 2027.</span> <i>Advancing musculoskeletal imaging with motorized three-dimensional ultrasound: system development and proof-of-concept application in flexor tendon repair.</i> Journal of Hand Surgery Global Online 9:101195. <a href="2026-12-tendon/paper/li2027-motorized-3d-ultrasound.pdf" target="_blank" rel="noopener">PDF</a></p>
     </div></div>
     <div class="rw"><div class="rk">Models and methods</div><div class="rf">
       <p><span class="au">Siméoni et al. 2025.</span> <i>DINOv3.</i> arXiv:2508.10104.</p>
@@ -929,10 +988,10 @@ html.deck-static .maskbtn{display:none}
       <p><span class="au">Ulrich Harsy, Wald, Gotkowski, Kirchhoff et al. 2026.</span> <i>nnFoundation: 3D foundation models for radiology.</i> arXiv:2609.26924.</p>
     </div></div>
     <div class="rw"><div class="rk">Software</div><div class="rf">
-      <p>Amira, 3D visualization and analysis software, Thermo Fisher Scientific: every hand-made mask, in the 2019 study and in this project.</p>
+      <p>Amira, 3D visualization and analysis software, Thermo Fisher Scientific: every hand-made mask, in both of the lab's studies and in this project.</p>
     </div></div>
   </div>
-  <aside class="notes">These are the sources the slides cite. The lab's 2019 paper on scar tissue volume in mice is the measurement this project wants to bring to human fingers. Then the models: DINOv3, the backbone of my model; nnU-Net and its ResEnc presets, the 3D network I trained on the cluster as the outside reference; and nnFoundation, the pretrained weights of the second 3D run. Amira is where every hand-made mask was drawn, in the mouse study and in this project. Thank you; I am happy to take questions.</aside>
+  <aside class="notes">These are the sources the slides cite. The lab's 2019 paper measured scar tissue volume in mice, and its 2026 paper measured it by hand in three patients; this project wants to make that human measurement automatic. The PDF of the 2026 paper is linked here. Then the models: DINOv3, the backbone of my model; nnU-Net and its ResEnc presets, the 3D network I trained on the cluster as the outside reference; and nnFoundation, the pretrained weights of the second 3D run. Amira is where every hand-made mask was drawn, in both of the lab's studies and in this project. Thank you; I am happy to take questions.</aside>
 </section>
 
 </div>
@@ -1496,12 +1555,6 @@ function drawFinger(svg, opts = {}){
   cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'The 3D model of one finger, built from the masks of all its slices');
   host.replaceChildren(cv);
   window.tendonModel(cv, { width: w, height: h, yaw: -0.6, pitch: 0.8, fill: 0.95, cy: 0.5 });
-})();
-
-/* ---------------- s-goal ---------------- */
-(function(){
-  // the arrows between the three panels, on the pictures' axis: ultrasound, outlined by hand, a volume
-  $$('#s-goal .gl-arrow').forEach(svg => arrow(svg, [[8, 76], [50, 76]]));
 })();
 
 /* ---------------- s-scan ---------------- */
@@ -3023,24 +3076,15 @@ function drawFinger(svg, opts = {}){
   draw(0);
 })();
 
-/* ---------------- s-paper ---------------- */
+/* ---------------- s-scar ---------------- */
 (function(){
-  const host = $('#pa-chart'); if (!host) return;
-  const P = RESULTS.paper, stv = P.stv;
-  const pm = v => v.toFixed(Math.round(v * 1000) % 10 ? 3 : 2);   // as printed: 0.158, 0.10
-  const peak = stv.days[stv.mm3.indexOf(Math.max(...stv.mm3))];
-
-  barChart(host, { cols: { name: 120, bar: 440, val: 120 }, max: 2,
-    head: ['Scar tissue volume after the repair (mm³)'],
-    rows: stv.days.map((d, i) => ({ n: 'Day ' + d, v: stv.mm3[i], c: 'f', err: [stv.mm3[i] - stv.pm[i], stv.mm3[i] + stv.pm[i]],
-      txt: `${stv.mm3[i].toFixed(2)}<span class="pm"> ± ${pm(stv.pm[i])}</span>` })) });
-
-  $('#pa-cap').textContent = `Its Fig. 3B: more scar, less bending; days 14 and 28 pooled`;
-  $('#pa-band').innerHTML = [
-    `The study used ${P.animal} only. A flexor tendon was cut and repaired, and each mouse was scanned four times in four weeks.`,
-    `The scar was largest on day ${peak}. More scar went with a toe that bent less (R² ${P.r2Flexion.toFixed(2)}).`,
-    `Volumes came within ${P.histologyErrorPct}% of tissue sections, two readers ${P.readerErrorPct}% apart. The authors say hand outlining is slow and should be automated.`,
-  ].map(t => `<p>${t}</p>`).join('');
+  if (!$('#s-scar')) return;
+  $$('#s-scar .sc-arrow').forEach(svg => {
+    const w = +svg.getAttribute('width'), h = +svg.getAttribute('height');
+    arrow(svg, [[8, h / 2], [w - 8, h / 2]]);
+  });
+  // step k shows the pieces marked data-k="k": what scar is, who did worse, where a model helps
+  hooks['s-scar'] = step => $$('#s-scar [data-k]').forEach(e => e.classList.toggle('on', +e.dataset.k === step));
 })();
 
 /* ---------------- s-path ---------------- */
@@ -3054,7 +3098,7 @@ function drawFinger(svg, opts = {}){
   $('#ph-m-img').textContent = `${P.images} lengthwise`;
   $('#ph-m-gap').textContent = `${(P.spacingUm / 1000).toFixed(2)} mm`;
   $('#ph-m-len').textContent = `${P.roiMm} mm`;
-  $('#ph-h-img').textContent = `${T.slicesPerScan[0]}–${T.slicesPerScan[1]} cross-sections`;
+  $('#ph-h-img').textContent = `${T.slicesPerScan[0]}–${T.slicesPerScan[1]} across`;
   $('#ph-h-gap').textContent = `${range(T.sliceMm[0], T.sliceMm[1], 2)} mm`;
   $('#ph-h-len').textContent = `${range(T.lengthMm[0], T.lengthMm[1], 0)} mm`;
 })();

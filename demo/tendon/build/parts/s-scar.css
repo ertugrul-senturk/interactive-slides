@@ -1,0 +1,20 @@
+/* one plate and one text row; each step shows only its own [data-k] pieces */
+#s-scar [data-k]:not(.on){display:none!important}
+#s-scar #sc-fig{height:300px;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
+#s-scar .sc-pics{display:flex;align-items:flex-start}
+#s-scar .sc-pics img{width:318px;height:152px;object-fit:contain}
+#s-scar .sc-arrow{flex:none;display:block}
+#s-scar .sc-one img{height:220px;width:auto}
+#s-scar .sc-flow{display:flex;align-items:center}
+#s-scar .sc-box{width:220px;height:150px;box-sizing:border-box;background:var(--white);border:1.5px solid var(--ink);border-radius:3px;padding:16px;display:flex;flex-direction:column;gap:8px}
+#s-scar .sc-box b{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2;color:var(--ink)}
+#s-scar .sc-box span{font-size:17px;line-height:1.4;color:var(--ink-2)}
+#s-scar .sc-box.t{border-color:var(--tuned);background:var(--tuned-wash)}
+#s-scar .sc-box.t b{color:var(--tuned)}
+#s-scar .col p{max-width:600px}
+#s-scar .facts{align-self:start}
+#s-scar .facts>.fl.t{color:var(--tuned)}
+#s-scar .sc-tab{grid-template-columns:1fr max-content max-content}
+#s-scar .sc-tab>.hd{font-size:16px;font-weight:600;color:var(--ink-2);padding:0 0 8px}
+#s-scar .sc-tab>.hd+.hd,#s-scar .sc-tab>.fv{padding-left:16px}
+#s-scar .sc-tab>.fv,#s-scar .sc-tab>.hd+.hd{text-align:right;padding-left:32px}
