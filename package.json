@@ -8,6 +8,7 @@
     "start": "next start",
     "pptx": "node scripts/build-pptx.mjs",
     "export": "node scripts/build-pptx.mjs",
+    "watch": "node scripts/watch-export.mjs",
     "thumbs": "node scripts/build-thumbs.mjs"
   },
   "dependencies": {

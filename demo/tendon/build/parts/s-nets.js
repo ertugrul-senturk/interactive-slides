@@ -27,8 +27,8 @@
   const mm1 = v => v.toFixed(1);
   // slice 100 of the right ring finger, the same picture as s-why2d (why/why.json; block placed by r2_why.py)
   const SLICE = { w: 19.1, d: 13.32, block: [8.653, 2.355] };
-  // the slice of the finger chart and what the context recipe sees around it (as s-recipes: 1.5 to 32 mm)
-  const AT = 33.44, NEAR = 0.33, FAR = [1.5, 4, 8, 16, 32];
+  // the slice of the finger chart and what the context recipe sees around it (as s-recipes: 2 to 32 mm)
+  const AT = 33.44, NEAR = 0.33, FAR = [2, 4, 8, 16, 32];
 
   const red = css('--tuned'), ink = css('--ink'), ink2 = css('--ink-2'), ink3 = css('--ink-3'), tok = css('--token'), tokLine = css('--token-line');
   const vline = (svg, x, y1, y2, o = {}) => svg.append(el('line', { x1: x, x2: x, y1, y2, stroke: o.c || red, 'stroke-width': o.w || DS.stroke, 'stroke-opacity': o.op || 1 }));

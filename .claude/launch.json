@@ -1,6 +1,14 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "slides", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000, "autoPort": true }
+    { "name": "slides", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3000, "autoPort": true },
+    {
+      "name": "nerf-jupyter",
+      "runtimeExecutable": "C:/Users/ASUS/Desktop/nerf-globe/.venv/Scripts/jupyter-lab.exe",
+      "runtimeArgs": ["--no-browser", "--port=8888", "--ServerApp.ip=127.0.0.1",
+                      "--ServerApp.root_dir=C:/Users/ASUS/Desktop/nerf-globe",
+                      "--IdentityProvider.token=nerfglobe"],
+      "port": 8888
+    }
   ]
 }

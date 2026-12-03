@@ -218,6 +218,18 @@ function addTextBlocks(slide, blocks, fonts) {
   }
 }
 
+// Written to a temporary file first and swapped in, so a reader never sees half a file.
+// A file open in PowerPoint or a PDF viewer is locked on Windows: say so instead of failing silently.
+function replaceFile(temp, dest) {
+  try {
+    fs.renameSync(temp, dest);
+  } catch (e) {
+    fs.rmSync(temp, { force: true });
+    if (e.code === "EBUSY" || e.code === "EPERM") throw new Error(`${path.basename(dest)} is open in another program. Close it and save the deck again.`);
+    throw e;
+  }
+}
+
 async function convert(browser, file, withPdf) {
   const src = path.join(DECKS_DIR, file);
   const dest = src.replace(/\.html$/i, ".pptx");
@@ -296,7 +308,9 @@ async function convert(browser, file, withPdf) {
   }
 
   await page.close();
-  await pres.writeFile({ fileName: dest });
+  const pptxTemp = dest.replace(/\.pptx$/i, ".tmp.pptx");
+  await pres.writeFile({ fileName: pptxTemp });
+  replaceFile(pptxTemp, dest);
   console.log(`${file} → ${path.basename(dest)} (${count} slides)`);
   if (withPdf) {
     const out = await PDFDocument.create();
@@ -306,7 +320,9 @@ async function convert(browser, file, withPdf) {
       const [pg] = await out.copyPages(one, [0]);
       out.addPage(pg);
     }
-    fs.writeFileSync(pdfDest, await out.save());
+    const pdfTemp = pdfDest.replace(/\.pdf$/i, ".tmp.pdf");
+    fs.writeFileSync(pdfTemp, await out.save());
+    replaceFile(pdfTemp, pdfDest);
     console.log(`${file} → ${path.basename(pdfDest)} (${pdfPages.length} pages)`);
   }
 }

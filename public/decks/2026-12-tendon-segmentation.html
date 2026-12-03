@@ -371,29 +371,6 @@ html.deck-static .maskbtn{display:none}
 #s-errors .kinds>.tr .bar,#s-errors .kinds>.tr .val{position:relative;top:-8px}
 #s-errors .kinds .dot.s{top:auto;bottom:10px;margin:0 0 0 -5.5px;width:11px;height:11px;background:var(--ink);border:1.5px solid var(--white);box-sizing:content-box;margin-left:-7px}
 
-/* ---------- s-tried ---------- */
-#s-tried .tt{position:absolute;left:80px;top:112px;width:1120px;height:484px;display:flex;flex-direction:column}
-#s-tried .tt-table{display:grid;position:relative;grid-template-columns:400px 170px 80px 80px 110px 110px 170px;align-content:start}
-#s-tried .tt-table>.c{display:flex;align-items:center;border-bottom:1px solid var(--rule);font-size:18px;color:var(--ink)}
-#s-tried .tt-table>.h{display:flex;align-items:flex-end;padding-bottom:8px;margin-bottom:0;font-size:16px;line-height:1.3;color:var(--ink-3);border-bottom:1.5px solid var(--ink)}
-#s-tried .tt-table>.r{justify-content:flex-end;text-align:right}
-#s-tried .tt-table>.nm{font-weight:600}
-#s-tried .tt-table>.how{font-size:17px;color:var(--ink-2);padding-left:16px}
-#s-tried .tt-table>.ref{color:var(--ink-2)}
-#s-tried .tt-table>.nm.ref{color:var(--ink)}
-#s-tried .tt-table>.best{color:var(--tuned);font-weight:600}
-#s-tried .tt-table>.tk{position:relative;padding-left:24px}
-#s-tried .tt-table>.h.tk{padding-left:24px;justify-content:center}
-#s-tried .tt-table>.ax{border-bottom:0;position:relative;min-height:28px}
-#s-tried .tt-table .dot{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--tuned);z-index:2}
-#s-tried .tt-table>.noise{position:absolute;display:block;background:var(--token);opacity:.75;pointer-events:none}
-#s-tried .tt-table>.zero{position:absolute;display:block;border-left:1.5px dashed var(--ink-2);pointer-events:none;z-index:1}
-#s-tried .tt-table .tl{position:absolute;top:4px;transform:translateX(-50%);font-size:15px;color:var(--ink-3);white-space:nowrap}
-#s-tried .tt-row{margin-top:auto;display:grid;grid-template-columns:680px 400px;column-gap:40px;padding-top:24px}
-#s-tried .tt-note{border-top:1px solid var(--rule);padding-top:12px}
-#s-tried .tt-note p{font-size:17px;line-height:1.45;color:var(--ink-2);margin:0 0 8px}
-#s-tried .tt-note p:last-child{margin-bottom:0}
-
 /* ---------- s-nets ---------- */
 /* one grid for all three states: the left cell holds the plate (state 1) or the chart (2, 3); the text column
    starts at y 112 in every state so the step marker never moves */
@@ -724,7 +701,7 @@ html.deck-static .maskbtn{display:none}
     </div>
   </div>
   <p class="src" id="rc-src"></p>
-  <aside class="notes">We trained two recipes. Base is the model of the first app: it sees one slice and its two neighbors, a third of a millimeter apart, so almost one line on the finger. From one slice it can be hard to tell whether it is in the proximal or the middle bone, or whether the FDS has already ended. Context also sees ten slices further along the finger, from 1.5 to 32 millimeters before and after. In training it also learns how far along each structure the slice is, and it is told where the slice is in the scan, in millimeters from the start and to the end. On both tests context scores a little higher, 0.013 Dice with one person out and 0.017 in the balanced folds, with IoU up by about the same. Most of the gain is in the proximal bone, from 0.70 to 0.73. Context is the model in the app now.</aside>
+  <aside class="notes">We trained two recipes. Base is the model of the first app: it sees one slice and its two neighbors, a third of a millimeter apart, so almost one line on the finger. From one slice it can be hard to tell whether it is in the proximal or the middle bone, or whether the FDS has already ended. Context also sees ten slices further along the finger, from 2 to 32 millimeters before and after. In training it also learns how far along each structure the slice is, and it is told where the slice is in the scan, in millimeters from the start and to the end. On both tests context scores a little higher, 0.013 Dice with one person out and 0.017 in the balanced folds, with IoU up by about the same. Most of the gain is in the proximal bone, from 0.70 to 0.73. Context is the model in the app now.</aside>
 </section>
 
 <section class="slide" id="s-curve" data-title="Does more data help" data-steps="1">
@@ -747,19 +724,6 @@ html.deck-static .maskbtn{display:none}
   </div>
   <p class="src" id="er-src"></p>
   <aside class="notes">This slide shows where the model loses Dice. First, it draws too little. For almost every structure the recall, the part of the hand-made mask it finds, is lower than the precision, the part of its own mask that is right. Most wrong pixels are mask pixels it called background, and its volumes come out smaller than the masks. Second, the FDS depends on the finger. It is found well on ring and middle fingers and poorly on little and index fingers, and we have only a few of those. Third, the model rarely mixes up two structures. Most of the loss is at the ends. On slices where both the mask and the model show a structure, the Dice is much higher. The disagreement is about where a structure starts and stops along the finger.</aside>
-</section>
-
-<section class="slide" id="s-tried" data-title="What did not help">
-  <h2>What did not help</h2>
-  <div class="tt">
-    <div class="tt-table num" id="td-table"></div>
-    <div class="tt-row">
-      <div class="col"><div id="td-text"></div></div>
-      <div class="tt-note" id="td-note"></div>
-    </div>
-  </div>
-  <p class="src" id="td-src"></p>
-  <aside class="notes">After finding where the Dice is lost, we tried some quick fixes. Two work on the saved masks: growing every outline a little, and letting neighboring slices vote. Two need a new training: showing every kind of finger equally often, so little and index fingers come up as often as middle fingers, and deciding the outlines on a finer grid. The last one changes the saved model so it draws more, with the amount chosen on the other people only. None of them moves the mean by more than the noise, shown as the gray band. Making the model draw more gives the largest change. It finds more of the mask, but it also marks more pixels that are not in the mask.</aside>
 </section>
 
 <section class="slide" id="s-nets" data-title="3D networks on the same 16 scans" data-steps="1">
@@ -2295,7 +2259,7 @@ function drawFinger(svg, opts = {}){
   // what each recipe gives the model for slice 200 of the shared finger, computed the way
   // scripts/train_ladder.py computes it (demo/tendon/r2_recipes.py writes the next line)
   // LAD start
-  const LAD = {"scan":"2026-10-24_113640","slice":200,"mm":33.44,"scanEndMm":67.71,"scanSlices":406,"near":[33.1,33.44,33.76],"far":[{"offMm":-1.5,"mm":31.94,"ok":true},{"offMm":1.5,"mm":34.93,"ok":true},{"offMm":-4.0,"mm":29.43,"ok":true},{"offMm":4.0,"mm":37.51,"ok":true},{"offMm":-8.0,"mm":25.43,"ok":true},{"offMm":8.0,"mm":41.35,"ok":true},{"offMm":-16.0,"mm":17.42,"ok":true},{"offMm":16.0,"mm":49.36,"ok":true},{"offMm":-32.0,"mm":1.51,"ok":true},{"offMm":32.0,"mm":65.39,"ok":true}],"aux":{"proximal":{"fromMm":0.0,"toMm":28.43,"share":null},"middle":{"fromMm":29.09,"toMm":54.36,"share":0.172},"distal":{"fromMm":55.36,"toMm":66.73,"share":null},"fdp":{"fromMm":0.0,"toMm":56.04,"share":0.597},"fds":{"fromMm":0.0,"toMm":38.35,"share":0.872}},"pos":{"mmFromStart":33.44,"mmToEnd":34.27,"share":0.494}};
+  const LAD = {"scan":"2026-10-24_113640","slice":200,"mm":33.44,"scanEndMm":67.71,"scanSlices":406,"near":[33.1,33.44,33.76],"far":[{"offMm":-2.0,"mm":31.43,"ok":true},{"offMm":2.0,"mm":35.43,"ok":true},{"offMm":-4.0,"mm":29.43,"ok":true},{"offMm":4.0,"mm":37.51,"ok":true},{"offMm":-8.0,"mm":25.43,"ok":true},{"offMm":8.0,"mm":41.35,"ok":true},{"offMm":-16.0,"mm":17.42,"ok":true},{"offMm":16.0,"mm":49.36,"ok":true},{"offMm":-32.0,"mm":1.51,"ok":true},{"offMm":32.0,"mm":65.39,"ok":true}],"aux":{"proximal":{"fromMm":0.0,"toMm":28.43,"share":null},"middle":{"fromMm":29.09,"toMm":54.36,"share":0.172},"distal":{"fromMm":55.36,"toMm":66.73,"share":null},"fdp":{"fromMm":0.0,"toMm":56.04,"share":0.597},"fds":{"fromMm":0.0,"toMm":38.35,"share":0.872}},"pos":{"mmFromStart":33.44,"mmToEnd":34.27,"share":0.494}};
   // LAD end
   const RUN = R2.runs, B = RUN.base, C = RUN.context, PAIR = R2.pairs['context-base'];
   const f3 = v => (+v).toFixed(3), sgn = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(3);
@@ -2638,69 +2602,6 @@ function drawFinger(svg, opts = {}){
   draw(0);
 })();
 
-/* ---------------- s-tried ---------------- */
-(function(){
-  const host = $('#td-table'); if (!host || typeof R2 === 'undefined' || !R2.tried) return;
-  const R = R2.runs.context.person, se = R.se5;
-  const f3 = v => (+v).toFixed(3);
-  const sgn = v => Math.abs(v) < 5e-4 ? '0.000' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(3);
-  // short names by key; a key not listed here shows R2's own description
-  const ORDER = ['grow', 'vote', 'fingers', 'fine', 'recall'];
-  const NAME = {
-    grow: 'Every outline grown by a fraction of a mm',
-    vote: 'A vote over neighboring slices',
-    fingers: 'Every kind of finger drawn equally often',
-    fine: 'Outlines decided on a twice finer grid',
-    recall: 'The model pushed to draw more',
-  };
-  const HOW = { grow: 'on the saved masks', vote: 'on the saved masks' };
-  const COLS = 7, TRACK = 170 - 24 - 16;          // track column minus its left padding and a right margin
-
-  function render(){
-    const rows = R2.tried.slice().sort((a, b) => (ORDER.indexOf(a.key) + 99 * (ORDER.indexOf(a.key) < 0)) - (ORDER.indexOf(b.key) + 99 * (ORDER.indexOf(b.key) < 0)));
-    const n = rows.length;
-    const rowH = Math.max(46, Math.min(64, Math.floor(270 / (n + 1))));
-    const A = Math.max(0.03, 1.15 * Math.max(...rows.map(r => Math.abs(r.changeDice))));
-    const X = v => 24 + TRACK * (v + A) / (2 * A);
-    const best = rows.reduce((m, r) => (m && m.changeDice >= r.changeDice ? m : r), null);
-    const cell = (cls, html) => `<div class="c ${cls}" style="min-height:${rowH}px">${html}</div>`;
-    let h = ['What we tried', 'How', 'Dice', 'IoU', 'Change, Dice', 'Change, IoU', 'Change in Dice']
-      .map((t, i) => `<div class="h${i >= 2 && i < 6 ? ' r' : ''}${i === 6 ? ' tk' : ''}">${t}</div>`).join('');
-    h += cell('nm ref', 'The context model, unchanged') + cell('how ref', 'this deck’s model') +
-      cell('r ref', f3(R.dice.mean5)) + cell('r ref', f3(R.iou.mean5)) + cell('r ref', '') + cell('r ref', '') + cell('tk ref', '');
-    for (const r of rows){
-      const b = r === best && r.changeDice > 0 ? ' best' : '';
-      h += cell('nm', NAME[r.key] || r.what) + cell('how', r.kind || HOW[r.key] || '') +
-        cell('r', f3(r.dice)) + cell('r', f3(r.iou)) + cell('r' + b, sgn(r.changeDice)) + cell('r', sgn(r.changeIou)) +
-        cell('tk', `<i class="dot" style="left:${X(r.changeDice).toFixed(1)}px"></i>`);
-    }
-    const ticks = [-0.02, 0, 0.02].filter(v => Math.abs(v) < A);
-    h += '<div class="c ax"></div>'.repeat(COLS - 1) + '<div class="c ax tk">' +
-      ticks.map(v => `<span class="tl" style="left:${X(v).toFixed(1)}px">${v ? sgn(v).replace(/0+$/, '') : '0'}</span>`).join('') + '</div>';
-    host.innerHTML = h;
-    // the noise band and the zero line over the track column, from the first row to the last
-    const tks = $$(':scope > .tk', host), first = tks[1], lastRow = tks[tks.length - 2];
-    const x0 = first.offsetLeft, y0 = first.offsetTop, y1 = lastRow.offsetTop + lastRow.offsetHeight;
-    const add = (cls, st) => { const e = document.createElement('i'); e.className = cls; Object.assign(e.style, st); host.append(e); };
-    add('noise', { left: (x0 + X(-se)).toFixed(1) + 'px', width: (X(se) - X(-se)).toFixed(1) + 'px', top: y0 + 'px', height: (y1 - y0) + 'px' });
-    add('zero', { left: (x0 + X(0)).toFixed(1) + 'px', top: y0 + 'px', height: (y1 - y0) + 'px' });
-
-    const over = rows.filter(r => Math.abs(r.changeDice) >= se);
-    const t1 = over.length
-      ? `<p>Only ${over.map(r => (NAME[r.key] || r.what).replace(/^./, c => c.toLowerCase())).join(' and ')} moves the mean of the five by more than the noise, about ${f3(se)}.</p>`
-      : `<p>None of them moves the mean of the five by more than the noise, about ${f3(se)}.</p>`;
-    const t2 = best.key === 'recall' && best.precision != null
-      ? `<p>Making the model draw more gives the largest change, ${sgn(best.changeDice)}. Recall goes from ${f2(R.recall.mean5)} to ${f2(best.recall)}, but precision drops from ${f2(R.precision.mean5)} to ${f2(best.precision)}.</p>`
-      : `<p>The largest change, ${sgn(best.changeDice)}, comes from ${(NAME[best.key] || best.what).replace(/^./, c => c.toLowerCase())}.</p>`;
-    $('#td-text').innerHTML = t1 + t2;
-    $('#td-note').innerHTML = `<p>Change is measured against the context model on the same ${R.scans} scans, each scored by the model that never saw that person.</p>` +
-      `<p>The gray band is ±${f3(se)}, the standard error of the mean Dice. Changes inside it are within the noise.</p>`;
-  }
-  $('#td-src').textContent = `Every row starts from the context model; one person held out at a time, ${R.scans} scans.`;
-  hooks['s-tried'] = render;
-  render();
-})();
-
 /* ---------------- s-nets ---------------- */
 (function(){
   const fig = $('#nt-fig'); if (!fig) return;
@@ -2731,8 +2632,8 @@ function drawFinger(svg, opts = {}){
   const mm1 = v => v.toFixed(1);
   // slice 100 of the right ring finger, the same picture as s-why2d (why/why.json; block placed by r2_why.py)
   const SLICE = { w: 19.1, d: 13.32, block: [8.653, 2.355] };
-  // the slice of the finger chart and what the context recipe sees around it (as s-recipes: 1.5 to 32 mm)
-  const AT = 33.44, NEAR = 0.33, FAR = [1.5, 4, 8, 16, 32];
+  // the slice of the finger chart and what the context recipe sees around it (as s-recipes: 2 to 32 mm)
+  const AT = 33.44, NEAR = 0.33, FAR = [2, 4, 8, 16, 32];
 
   const red = css('--tuned'), ink = css('--ink'), ink2 = css('--ink-2'), ink3 = css('--ink-3'), tok = css('--token'), tokLine = css('--token-line');
   const vline = (svg, x, y1, y2, o = {}) => svg.append(el('line', { x1: x, x2: x, y1, y2, stroke: o.c || red, 'stroke-width': o.w || DS.stroke, 'stroke-opacity': o.op || 1 }));

@@ -24,7 +24,7 @@ REPO = Path("C:/Users/ASUS/Repositories/TendonSegmentation")
 TARGET = HERE / "build" / "parts" / "s-recipes.js"
 SCAN, SLICE = "2026-10-24_113640", 200          # the slice s-scan shows in the middle (33.4 mm)
 GAP, SPACING, MIN_PX = 2, 0.02, 30               # train_seg.py / train_ladder.aux_targets
-FAR_MM = (1.5, 4.0, 8.0, 16.0, 32.0)             # train_ladder.FAR_MM
+FAR_MM = (2.0, 4.0, 8.0, 16.0, 32.0)             # next version; the trained model uses 1.5 (user, 2026-12-03)
 KEYS = ["proximal", "middle", "distal", "fdp", "fds"]
 LAB = {"proximal": [1], "middle": [2], "distal": [3], "fdp": [4, 6], "fds": [5, 7]}   # an unsure mark counts as the tendon
 
